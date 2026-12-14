@@ -4,6 +4,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import { Expr, Figure, HairStyle, Pose, toon } from "./Figure";
+import { DS } from "../../design";
 import { cameraFor, ShotState } from "./shots";
 
 type Mood = { sky: [string, string]; amb: string; ambI: number; sun: string; sunI: number; fog: string; hemiSky: string; hemiGround: string };
@@ -89,10 +90,12 @@ export const RankWorld: React.FC<{ st: ShotState; accent: string; accent2: strin
 
   const cam = cameraFor(st);
   const pc = camera as THREE.PerspectiveCamera;
-  pc.position.set(...cam.pos);
+  const dr = DS.drift, ph = st.abs * dr.speed;
+  const dx = Math.sin(ph * 1.7) * dr.pos, dy = Math.sin(ph * 1.3 + 1) * dr.pos * 0.6, dz = Math.sin(ph * 0.9 + 2) * dr.pos;
+  pc.position.set(cam.pos[0] + dx, cam.pos[1] + dy, cam.pos[2] + dz);
   pc.fov = cam.fov; pc.near = 0.05; pc.far = 300;
   pc.updateProjectionMatrix();
-  pc.lookAt(new THREE.Vector3(...cam.look));
+  pc.lookAt(new THREE.Vector3(cam.look[0] + Math.sin(ph * 1.1) * dr.look, cam.look[1] + Math.sin(ph * 1.5 + 3) * dr.look, cam.look[2]));
   if (cam.roll) pc.rotateZ(cam.roll);
 
   const letter: string | undefined = p.letter;

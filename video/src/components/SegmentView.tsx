@@ -3,6 +3,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { Line, Style } from "../types";
+import { DS } from "../design";
 import { ComicWorld } from "../worlds2d/ComicWorld";
 import { RankWorld } from "../worlds/rank/RankWorld";
 import { ShotState } from "../worlds/rank/shots";
@@ -30,6 +31,17 @@ export function shotAt(lines: Line[], frame: number, fps: number, end: number) {
 
 
 
+// Cinematic finish: soft bloom, vignette, subtle film grain (same for 3D and 2D).
+const Grade: React.FC<{ frame: number }> = ({ frame }) => (
+  <>
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 38%, rgba(255,236,200,${DS.grade.bloom}) 0%, transparent 55%)`, mixBlendMode: "screen" }} />
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, transparent 55%, rgba(4,6,16,${DS.grade.vignette}) 100%)` }} />
+    <AbsoluteFill style={{ opacity: DS.grade.grain, mixBlendMode: "overlay" }}>
+      <svg width="100%" height="100%"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={frame % 97} /><feColorMatrix type="saturate" values="0" /></filter><rect width="100%" height="100%" filter="url(#gr)" /></svg>
+    </AbsoluteFill>
+  </>
+);
+
 export const SegmentView: React.FC<{
   lines: Line[]; style: Style; world: string; end: number;
   cta?: { youtube: string; nextPart: string; channel: string }; title?: string; absOffset?: number;
@@ -49,7 +61,7 @@ export const SegmentView: React.FC<{
           <RankWorld st={st} accent={style.accent} accent2={style.accent2} danger={style.danger} />
         </ThreeCanvas>
       )}
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, transparent 62%, rgba(0,0,0,0.32) 100%)" }} />
+      <Grade frame={frame} />
       <Overlays st={st} style={style} frameInShot={frameInShot} text={line.text} cta={cta} title={title} />
       {flash > 0 && <AbsoluteFill style={{ background: flashColor, opacity: flash }} />}
     </AbsoluteFill>
