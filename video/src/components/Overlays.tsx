@@ -96,8 +96,6 @@ export const Overlays: React.FC<Props> = ({ st, style, frameInShot, text, cta, t
       <AbsoluteFill key="end" style={{ alignItems: "center", justifyContent: "center", background: "rgba(3,5,12,0.55)", gap: 26 * u, paddingBottom: height * 0.12 }}>
         {isPart && <div style={{ fontFamily: DISPLAY, fontSize: 150 * u, color: "white", transform: `scale(${pop})`, textShadow: `0 0 ${40 * u}px ${style.accent}` }}>{cta.nextPart.replace(/"/g, "").toUpperCase()}?</div>}
         {!isPart && <div style={{ fontFamily: DISPLAY, fontSize: 120 * u, color: "white", transform: `scale(${pop})`, textAlign: "center", textShadow: `0 0 ${40 * u}px ${style.accent}` }}>SUBSCRIBE</div>}
-        <div style={{ fontFamily: MONO, fontSize: 40 * u, color: style.accent, opacity: spring({ frame: frameInShot - 8, fps }), letterSpacing: 4 * u }}>▶ {cta.youtube.toUpperCase()}</div>
-        <div style={{ fontFamily: MONO, fontSize: 36 * u, color: "white", opacity: spring({ frame: frameInShot - 14, fps }) }}>{cta.channel}</div>
       </AbsoluteFill>,
     );
   }
