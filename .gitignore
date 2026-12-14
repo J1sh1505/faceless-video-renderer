@@ -1,0 +1,11 @@
+node_modules/
+models/
+build/
+out/
+video/public/build/
+__pycache__/
+*.pyc
+.DS_Store
+stories/
+series/*
+!series/example/

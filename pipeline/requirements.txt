@@ -1,0 +1,4 @@
+# Free, local, commercial-use OK. No API keys.
+kokoro-onnx>=0.4.9     # MIT wrapper around Kokoro-82M (Apache-2.0 model weights)
+soundfile>=0.12
+numpy>=1.26

@@ -1,0 +1,71 @@
+{
+ "channel": {
+  "name": "Your Channel",
+  "youtube": "@YourChannel"
+ },
+ "world": "rank",
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "music": {
+  "mood": "epic",
+  "seed": 11,
+  "db": -18
+ },
+ "cta": {
+  "youtube": "Full story on YouTube",
+  "nextPart": "Comment \"PART {next}\""
+ },
+ "slug": "example",
+ "title": "Example Series",
+ "logline": "Placeholder. Real stories live outside this repo.",
+ "style": {
+  "accent": "#5ee7ff",
+  "accent2": "#b45cff",
+  "danger": "#ff3b5c",
+  "captionKeys": [
+   "EXAMPLE"
+  ]
+ },
+ "parts": [
+  {
+   "part": 1,
+   "title": "Example",
+   "hook": "Placeholder hook text.",
+   "lines": [
+    {
+     "text": "This is a placeholder line.",
+     "shot": "wide_crane",
+     "p": {
+      "crowd": "cheer"
+     },
+     "cuts": [
+      {
+       "at": 3,
+       "shot": "stands",
+       "p": {
+        "crowd": "cheer"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Real scripts are kept out of the repo.",
+     "shot": "face",
+     "p": {
+      "who": "hero",
+      "expr": "smile"
+     }
+    },
+    {
+     "text": "Comment part two.",
+     "shot": "end_card",
+     "p": {},
+     "role": "cta"
+    }
+   ]
+  }
+ ]
+}

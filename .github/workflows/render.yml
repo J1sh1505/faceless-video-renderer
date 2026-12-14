@@ -1,0 +1,51 @@
+# Renders one part on demand and uploads the mp4 as a workflow artifact.
+# The story is NOT in this repo. Put the series.json text in a repository secret named STORY_JSON
+# (Settings > Secrets and variables > Actions). Run from the Actions tab: "Render a part".
+name: Render a part
+on:
+  workflow_dispatch:
+    inputs:
+      part:
+        description: "Part number to render"
+        default: "1"
+      world:
+        description: "Leave empty for the story's own world, or rank2d for the 2D comic version"
+        default: ""
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: video/package-lock.json }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install system and Python deps
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg libgl1 libgbm1 libnss3 libatk-bridge2.0-0 libcups2 libxkbcommon0 libxdamage1 libasound2t64
+          pip install -r pipeline/requirements.txt
+          cd video && npm ci
+      - uses: actions/cache@v4
+        with: { path: models, key: kokoro-models-v1 }
+      - name: Download the Kokoro voice model
+        run: bash pipeline/setup_models.sh
+      - name: Write the private story file
+        env:
+          STORY_JSON: ${{ secrets.STORY_JSON }}
+        run: |
+          test -n "$STORY_JSON" || { echo "Add the STORY_JSON secret first"; exit 1; }
+          mkdir -p stories/story && printf '%s' "$STORY_JSON" > stories/story/series.json
+      - name: Render
+        env:
+          PART: ${{ inputs.part }}
+          WORLD: ${{ inputs.world }}
+        run: |
+          python3 pipeline/build_part.py stories/story --part "$PART" ${WORLD:+--world "$WORLD"}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ inputs.part }}
+          path: out/**/part*.mp4
+          retention-days: 7
