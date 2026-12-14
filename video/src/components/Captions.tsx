@@ -3,7 +3,8 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { Line, Style } from "../types";
-import { DISPLAY } from "./fonts";
+import { ROUND } from "./fonts";
+import { DS } from "../design";
 
 type Chunk = { words: string[]; from: number; to: number };
 
@@ -37,23 +38,23 @@ export const Captions: React.FC<{ lines: Line[]; style: Style; hideRoles?: strin
   }
   if (!active) return null;
   const pop = spring({ frame: frame - active.from, fps, config: { damping: 12, stiffness: 220, mass: 0.6 } });
-  const size = vertical ? height * 0.05 : height * 0.075;
+  const size = vertical ? height * 0.056 : height * 0.08;
   const keys = new Set(style.captionKeys.map((k) => k.toUpperCase()));
   return (
     <div style={{
-      position: "absolute", left: 0, right: 0, top: vertical ? height * 0.66 : height * 0.78,
+      position: "absolute", left: 0, right: 0, top: vertical ? height * DS.caption.topVertical : height * 0.78,
       display: "flex", justifyContent: "center", padding: `0 ${width * (vertical ? 0.14 : 0.2)}px`,
     }}>
       <div style={{
-        fontFamily: DISPLAY, fontSize: size, lineHeight: 1.05, textAlign: "center", color: "white",
+        fontFamily: ROUND, fontWeight: 700, fontSize: size, lineHeight: 1.05, textAlign: "center", color: DS.color.caption,
         transform: `scale(${interpolate(pop, [0, 1], [0.72, 1])}) translateY(${interpolate(pop, [0, 1], [18, 0])}px)`,
-        WebkitTextStroke: `${size * 0.09}px #000`, paintOrder: "stroke fill",
-        textShadow: `0 ${size * 0.08}px 0 #000, 0 0 ${size * 0.5}px rgba(0,0,0,0.6)`, letterSpacing: size * 0.02,
+        WebkitTextStroke: `${size * 0.09}px #1b2a14`, paintOrder: "stroke fill",
+        textShadow: `0 ${size * 0.09}px 0 #1b2a14`, letterSpacing: size * 0.02,
       }}>
         {active.words.map((w, i) => {
           const c = clean(w);
           return (
-            <span key={i} style={{ color: keys.has(c) ? style.accent : "white" }}>
+            <span key={i} style={{ color: keys.has(c) ? "#ffffff" : DS.color.caption }}>
               {c}{i < active!.words.length - 1 ? " " : ""}
             </span>
           );

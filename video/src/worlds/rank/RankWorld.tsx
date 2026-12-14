@@ -14,6 +14,26 @@ const MOODS: Record<string, Mood> = {
   dark: { sky: ["#0a0716", "#3a1d4d"], amb: "#b9a6e8", ambI: 0.7, sun: "#9a7aff", sunI: 1.4, fog: "#2a1a40", hemiSky: "#8d7ae0", hemiGround: "#1a1030" },
   dusk: { sky: ["#3a3a8a", "#f08a6a"], amb: "#ffd0c0", ambI: 0.85, sun: "#ff9a70", sunI: 2.0, fog: "#d98a78", hemiSky: "#a8b0ff", hemiGround: "#ffc9a0" },
 };
+const Billboard: React.FC<{ text: string; color: string }> = ({ text, color }) => {
+  const tex = useMemo(() => {
+    const c = document.createElement("canvas"); c.width = 1024; c.height = 384;
+    const g = c.getContext("2d")!;
+    g.fillStyle = "#12142a"; g.fillRect(0, 0, 1024, 384);
+    g.strokeStyle = color; g.lineWidth = 14; g.strokeRect(14, 14, 996, 356);
+    g.fillStyle = color; g.textAlign = "center"; g.textBaseline = "middle";
+    const lines = text.split("|"); const size = lines.length > 1 ? 130 : 190;
+    g.font = `900 ${size}px Fredoka, Anton, sans-serif`;
+    lines.forEach((t, i) => g.fillText(t, 512, 192 + (i - (lines.length - 1) / 2) * (size * 1.05)));
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }, [text, color]);
+  return (
+    <group position={[0, 9.5, -8]}>
+      <mesh><boxGeometry args={[13.2, 5.1, 0.4]} /><meshToonMaterial color="#2a2d4a" /></mesh>
+      <mesh position={[0, 0, 0.22]}><planeGeometry args={[12.8, 4.8]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
+      {[-5, 5].map((x) => <mesh key={x} position={[x, -5.2, 0]}><boxGeometry args={[0.5, 5.4, 0.5]} /><meshToonMaterial color="#2a2d4a" /></mesh>)}
+    </group>
+  );
+};
 const skyCache = new Map<string, THREE.Texture>();
 function skyTex(a: string, b: string) {
   const k = a + b;
@@ -164,6 +184,9 @@ export const RankWorld: React.FC<{ st: ShotState; accent: string; accent2: strin
           <meshBasicMaterial color={mood.sun} transparent opacity={p.mood && p.mood !== "gold" ? 0.05 : 0.11} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
         </mesh>
       ))}
+
+      {/* in-world billboard: big flat high-contrast text */}
+      {p.board && <Billboard text={String(p.board)} color={p.boardColor || "#ffe23a"} />}
 
       {/* pillars + banners */}
       {Array.from({ length: 9 }, (_, i) => {

@@ -66,9 +66,9 @@ def voice_lines(lines: list[dict], series: dict, voice: A.Voice | None = None,
             for spec in c.get("sfx", []):
                 name, off = _parse_sfx(spec)
                 events.append((at + off, name))
-            events.append((at, "swish"))
+            if c.get("p", {}).get("trans") == "whip":
+                events.append((at, "swish"))
         timed.append({**ln, "start": round(t, 3), "end": round(t + dur, 3), "words": words, "cuts": cuts})
-        events.append((t, "swish"))
         chunks += [speech, np.zeros(int(gap * A.SR), np.float32)]
         t += dur + gap
     chunks.append(np.zeros(int(tail * A.SR), np.float32))

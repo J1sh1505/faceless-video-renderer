@@ -51,9 +51,16 @@ export const SegmentView: React.FC<{
   const { st, line, frameInShot } = shotAt(lines, frame, fps, end);
   st.abs += absOffset;
   const flash = st.p.flash && frameInShot < 5 ? [0.85, 0.6, 0.35, 0.15, 0.05][frameInShot] : 0;
+  // Transition into the shot: hard cut, push-in, dip from dark, or whip pan. Chosen per cut in the story.
+  const tr = st.p.trans as string | undefined, fi = frameInShot;
+  let wrap: React.CSSProperties = {};
+  if (tr === "push" && fi < 10) wrap = { transform: `scale(${1 + 0.07 * (1 - fi / 10)})` };
+  if (tr === "whip" && fi < 6) wrap = { transform: `translateX(${(1 - fi / 6) * 9}%) scale(1.06)`, filter: `blur(${(1 - fi / 6) * 14}px)` };
+  const dip = tr === "dip" && fi < 12 ? 0.85 * (1 - fi / 12) : 0;
   const flashColor = st.p.flash === "red" ? style.danger : "#ffffff";
   return (
     <AbsoluteFill style={{ background: "#05060d" }}>
+      <AbsoluteFill style={wrap}>
       {world === "rank2d" ? (
         <ComicWorld st={st} accent={style.accent} danger={style.danger} />
       ) : (
@@ -61,8 +68,10 @@ export const SegmentView: React.FC<{
           <RankWorld st={st} accent={style.accent} accent2={style.accent2} danger={style.danger} />
         </ThreeCanvas>
       )}
+      </AbsoluteFill>
       <Grade frame={frame} />
       <Overlays st={st} style={style} frameInShot={frameInShot} text={line.text} cta={cta} title={title} />
+      {dip > 0 && <AbsoluteFill style={{ background: "#05060d", opacity: dip }} />}
       {flash > 0 && <AbsoluteFill style={{ background: flashColor, opacity: flash }} />}
     </AbsoluteFill>
   );
