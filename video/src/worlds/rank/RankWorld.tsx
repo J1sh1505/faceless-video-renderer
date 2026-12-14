@@ -98,6 +98,20 @@ const Spectator: React.FC<{ s: (typeof SPECS)[number]; t: number; mood: string; 
 };
 
 const GOLD = "#e8b84a";
+// Procedural textures (no image files): marble with veins and stone blocks, drawn once to a canvas.
+let _marble: THREE.Texture | null = null, _stone: THREE.Texture | null = null;
+function noiseCanvas(size: number, base: string, vein: string, veins: number, blocks: number) {
+  const c = document.createElement("canvas"); c.width = c.height = size; const g = c.getContext("2d")!;
+  g.fillStyle = base; g.fillRect(0, 0, size, size);
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(120,100,70,${0.025 + rnd() * 0.04})`; g.beginPath(); g.arc(rnd() * size, rnd() * size, 4 + rnd() * 22, 0, 7); g.fill(); }
+  g.strokeStyle = vein; for (let i = 0; i < veins; i++) { g.lineWidth = 0.6 + rnd() * 1.6; g.globalAlpha = 0.18 + rnd() * 0.25; g.beginPath(); let x = rnd() * size, y = rnd() * size; g.moveTo(x, y); for (let k = 0; k < 7; k++) { x += (rnd() - 0.35) * 90; y += (rnd() - 0.5) * 90; g.lineTo(x, y); } g.stroke(); }
+  g.globalAlpha = 1;
+  if (blocks) { g.strokeStyle = "rgba(90,70,40,0.55)"; g.lineWidth = 3; const n = size / blocks; for (let i = 0; i <= blocks; i++) { g.beginPath(); g.moveTo(i * n, 0); g.lineTo(i * n, size); g.moveTo(0, i * n); g.lineTo(size, i * n); g.stroke(); } }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+const marbleTex = () => (_marble ||= (() => { const t = noiseCanvas(512, "#f6efdf", "#b9a77f", 38, 4); t.repeat.set(10, 10); return t; })());
+const stoneTex = () => (_stone ||= (() => { const t = noiseCanvas(256, "#efe5cf", "#a89a76", 10, 0); t.repeat.set(1, 4); return t; })());
 const MARBLE = "#f3ecdc";
 
 export const RankWorld: React.FC<{ st: ShotState; accent: string; accent2: string; danger: string }> = ({ st, danger, accent }) => {
@@ -108,6 +122,8 @@ export const RankWorld: React.FC<{ st: ShotState; accent: string; accent2: strin
   scene.background = skyTex(mood.sky[0], mood.sky[1]);
   (scene.fog as THREE.Fog).color.set(mood.fog);
 
+  // every mesh casts and receives soft shadows
+  scene.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   const cam = cameraFor(st);
   const pc = camera as THREE.PerspectiveCamera;
   const dr = DS.drift, ph = st.abs * dr.speed;
@@ -138,11 +154,12 @@ export const RankWorld: React.FC<{ st: ShotState; accent: string; accent2: strin
     <>
       <ambientLight color={mood.amb} intensity={mood.ambI} />
       <hemisphereLight args={[mood.hemiSky, mood.hemiGround, 1.1]} />
-      <directionalLight position={[-14, 24, 16]} color={mood.sun} intensity={mood.sunI} />
+      <directionalLight position={[-14, 24, 16]} color={mood.sun} intensity={mood.sunI} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.04}
+        shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} shadow-camera-near={1} shadow-camera-far={70} />
       <pointLight position={[0, 4.4, 0]} color={isBlack ? "#7a4dff" : rankColor} intensity={30 * flare} distance={26} decay={1.4} />
 
       {/* floor: marble with a gold sun inlay */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[60, 72]} /><meshToonMaterial color={MARBLE} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[60, 72]} /><meshToonMaterial color="#ffffff" map={marbleTex()} /></mesh>
       {[4.5, 7.5, 10.5].map((r, i) => (
         <mesh key={r} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -1.2]}><ringGeometry args={[r, r + (i === 1 ? 0.3 : 0.14), 96]} /><meshBasicMaterial color={GOLD} /></mesh>
       ))}
@@ -185,6 +202,18 @@ export const RankWorld: React.FC<{ st: ShotState; accent: string; accent2: strin
         </mesh>
       ))}
 
+      {/* dressing: stone urns with flowers and lantern strings around the dais */}
+      {[[-6.5, 3.5], [6.5, 3.5], [-8.5, -3], [8.5, -3], [-5, -6], [5, -6]].map(([x, z], i) => (
+        <group key={i} position={[x, 0, z]}>
+          <mesh position={[0, 0.55, 0]}><cylinderGeometry args={[0.55, 0.38, 1.1, 14]} /><meshToonMaterial color="#d9c8a4" map={stoneTex()} /></mesh>
+          <mesh position={[0, 1.15, 0]}><sphereGeometry args={[0.55, 14, 10]} /><meshToonMaterial color={["#e8456b", "#ffb43a", "#7ad06a"][i % 3]} /></mesh>
+        </group>
+      ))}
+      {Array.from({ length: 14 }, (_, i) => {
+        const x = -12 + i * 1.85, y = 10.5 - Math.sin((i / 13) * Math.PI) * 1.4;
+        return <mesh key={i} position={[x, y, -3]}><sphereGeometry args={[0.22, 10, 8]} /><meshBasicMaterial color={["#ffd66b", "#ff9b6b", "#fff1c1"][i % 3]} /></mesh>;
+      })}
+
       {/* in-world billboard: big flat high-contrast text */}
       {p.board && <Billboard text={String(p.board)} color={p.boardColor || "#ffe23a"} />}
 
@@ -194,7 +223,7 @@ export const RankWorld: React.FC<{ st: ShotState; accent: string; accent2: strin
         const x = Math.sin(a) * 11.2, z = -Math.cos(a) * 11.2 - 1.5;
         return (
           <group key={i} position={[x, 0, z]}>
-            <mesh position={[0, 8, 0]}><boxGeometry args={[1.3, 16, 1.3]} /><meshToonMaterial color={MARBLE} /></mesh>
+            <mesh position={[0, 8, 0]}><boxGeometry args={[1.3, 16, 1.3]} /><meshToonMaterial color="#ffffff" map={stoneTex()} /></mesh>
             <mesh position={[0, 16.2, 0]}><boxGeometry args={[1.8, 0.5, 1.8]} /><meshToonMaterial color={GOLD} /></mesh>
             <group rotation={[0, Math.atan2(-x, -(z + 1.5)), 0]}>
               <mesh position={[0, 11.5, 0.75]}><planeGeometry args={[1.9, 8]} /><meshToonMaterial color={i % 2 ? "#233a9a" : "#a8223a"} side={THREE.DoubleSide} /></mesh>

@@ -34,6 +34,7 @@ export function shotAt(lines: Line[], frame: number, fps: number, end: number) {
 // Cinematic finish: soft bloom, vignette, subtle film grain (same for 3D and 2D).
 const Grade: React.FC<{ frame: number }> = ({ frame }) => (
   <>
+    <AbsoluteFill style={{ backdropFilter: "blur(7px)", WebkitBackdropFilter: "blur(7px)", maskImage: "linear-gradient(to bottom, #000 0%, transparent 26%, transparent 66%, #000 100%)", WebkitMaskImage: "linear-gradient(to bottom, #000 0%, transparent 26%, transparent 66%, #000 100%)" }} />
     <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 38%, rgba(255,236,200,${DS.grade.bloom}) 0%, transparent 55%)`, mixBlendMode: "screen" }} />
     <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, transparent 55%, rgba(4,6,16,${DS.grade.vignette}) 100%)` }} />
     <AbsoluteFill style={{ opacity: DS.grade.grain, mixBlendMode: "overlay" }}>
@@ -64,7 +65,7 @@ export const SegmentView: React.FC<{
       {world === "rank2d" ? (
         <ComicWorld st={st} accent={style.accent} danger={style.danger} />
       ) : (
-        <ThreeCanvas width={width} height={height} gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: 50, near: 0.05, far: 400 }}>
+        <ThreeCanvas width={width} height={height} shadows="soft" gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: 50, near: 0.05, far: 400 }}>
           <RankWorld st={st} accent={style.accent} accent2={style.accent2} danger={style.danger} />
         </ThreeCanvas>
       )}
