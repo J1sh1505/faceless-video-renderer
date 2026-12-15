@@ -5,6 +5,7 @@ import { ThreeCanvas } from "@remotion/three";
 import { Line, Style } from "../types";
 import { DS } from "../design";
 import { ComicWorld } from "../worlds2d/ComicWorld";
+import { TownWorld } from "../worlds/town/TownWorld";
 import { RankWorld } from "../worlds/rank/RankWorld";
 import { ShotState } from "../worlds/rank/shots";
 import { Overlays } from "./Overlays";
@@ -66,7 +67,9 @@ export const SegmentView: React.FC<{
         <ComicWorld st={st} accent={style.accent} danger={style.danger} />
       ) : (
         <ThreeCanvas width={width} height={height} shadows="soft" gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: 50, near: 0.05, far: 400 }}>
-          <RankWorld st={st} accent={style.accent} accent2={style.accent2} danger={style.danger} />
+          {world === "town"
+            ? <TownWorld st={st} accent={style.accent} accent2={style.accent2} danger={style.danger} />
+            : <RankWorld st={st} accent={style.accent} accent2={style.accent2} danger={style.danger} />}
         </ThreeCanvas>
       )}
       </AbsoluteFill>

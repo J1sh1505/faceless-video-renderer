@@ -2,6 +2,7 @@
 // Technique (toon ramp + inverted-hull outlines + canvas faces) follows the town-rule-reels skill.
 import React, { useMemo } from "react";
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 export type Pose = "idle" | "walk" | "cheer" | "laugh" | "reach" | "sit" | "slump" | "grin" | "stand" | "point" | "arms";
 export type Expr = "neutral" | "smile" | "grin" | "laugh" | "shocked" | "sad" | "determined" | "smug" | "evil" | "worried";
@@ -38,11 +39,18 @@ const RAMP = (() => {
   t.needsUpdate = true;
   return t;
 })();
+const rbCache = new Map<string, THREE.BufferGeometry>();
+// Soft bevelled block (toy-like), cached per size.
+export const rbox = (w: number, h: number, d: number, r = 0.07): THREE.BufferGeometry => {
+  const k = [w, h, d, r].join("|");
+  if (!rbCache.has(k)) rbCache.set(k, new RoundedBoxGeometry(w, h, d, 3, Math.min(r, Math.min(w, h, d) * 0.3)));
+  return rbCache.get(k)!;
+};
 const mats = new Map<string, THREE.Material>();
 export const toon = (color: string, emissive = 0): THREE.Material => {
   const k = `${color}|${emissive}`;
   if (!mats.has(k)) {
-    const m = new THREE.MeshToonMaterial({ color, gradientMap: RAMP });
+    const m = new THREE.MeshStandardMaterial({ color, roughness: 0.78, metalness: 0 });
     if (emissive) { m.emissive = new THREE.Color(color); m.emissiveIntensity = emissive; }
     mats.set(k, m);
   }
@@ -56,8 +64,7 @@ export const Block: React.FC<{ size: [number, number, number]; color: string | T
   const mat = typeof color === "string" ? toon(color) : color;
   return (
     <group position={position} rotation={rotation}>
-      <mesh material={mat as any}><boxGeometry args={size} /></mesh>
-      {ink !== false && <mesh material={inkMat} scale={[1 + (2 * ink) / w, 1 + (2 * ink) / h, 1 + (2 * ink) / d]}><boxGeometry args={size} /></mesh>}
+      <mesh material={mat as any} geometry={rbox(w, h, d)} />
     </group>
   );
 };
@@ -207,8 +214,7 @@ export const Figure: React.FC<Props> = ({
           ))}
           <group position={[0, 1.22, 0]} rotation={[headTilt, headTurn, 0]}>
             <group position={[0, 0.32, 0]}>
-              <mesh material={headMats as any}><boxGeometry args={[0.62, 0.62, 0.58]} /></mesh>
-              {ink !== false && <mesh material={inkMat} scale={[1.09, 1.09, 1.1]}><boxGeometry args={[0.62, 0.62, 0.58]} /></mesh>}
+              <mesh material={headMats as any} geometry={rbox(0.62, 0.62, 0.58, 0.1)} />
             </group>
             <Hair style={hairStyle} color={H} ink={ink} />
             {hat && <Block size={[0.5, 0.55, 0.5]} color={c(hat)} position={[0, 0.98, 0]} ink={ink} />}

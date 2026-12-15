@@ -48,13 +48,13 @@ export const Captions: React.FC<{ lines: Line[]; style: Style; hideRoles?: strin
       <div style={{
         fontFamily: ROUND, fontWeight: 700, fontSize: size, lineHeight: 1.05, textAlign: "center", color: DS.color.caption,
         transform: `scale(${interpolate(pop, [0, 1], [0.72, 1])}) translateY(${interpolate(pop, [0, 1], [18, 0])}px)`,
-        WebkitTextStroke: `${size * 0.09}px #1b2a14`, paintOrder: "stroke fill",
-        textShadow: `0 ${size * 0.09}px 0 #1b2a14`, letterSpacing: size * 0.02,
+        WebkitTextStroke: `${size * 0.13}px #000`, paintOrder: "stroke fill",
+        textShadow: `0 ${size * 0.09}px 0 #000`, letterSpacing: size * 0.02,
       }}>
         {active.words.map((w, i) => {
           const c = clean(w);
           return (
-            <span key={i} style={{ color: keys.has(c) ? "#ffffff" : DS.color.caption }}>
+            <span key={i} style={{ color: keys.has(c) ? DS.color.captionKey : DS.color.caption }}>
               {c}{i < active!.words.length - 1 ? " " : ""}
             </span>
           );

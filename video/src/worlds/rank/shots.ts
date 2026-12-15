@@ -42,9 +42,9 @@ export function cameraFor(st: ShotState): Cam {
     case "queue_back": // over the waiting kids toward the crystal
       return { pos: mix([-0.6, 2.7, 9.6], [-0.4, 2.7, 8.6], k), look: [0, 3.6, -1.2], fov: 50 };
     case "face": // 3/4 front view of whoever touches the crystal
-      return { pos: mix(v([4.4, 4.7, -1.7]), v([4.0, 4.6, -1.3]), k), look: [0, 4.2, 1.0], fov: 34 };
+      return { pos: mix(v([3.6, 4.5, -0.6]), v([3.2, 4.45, -0.3]), k), look: [0, 4.15, 1.0], fov: 30 };
     case "face_side":
-      return { pos: mix(v([-4.4, 4.6, -1.7]), v([-4.0, 4.5, -1.3]), k), look: [0, 4.2, 1.0], fov: 34 };
+      return { pos: mix(v([-3.6, 4.5, -0.6]), v([-3.2, 4.45, -0.3]), k), look: [0, 4.15, 1.0], fov: 30 };
     case "hands": // hand meeting the crystal
       return { pos: mix(v([3.0, 3.9, 2.6]), v([2.5, 3.8, 2.0]), k), look: [0, 3.5, 0.3], fov: 46 };
     case "eyes": // extreme close up on the eyes

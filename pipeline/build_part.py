@@ -68,7 +68,7 @@ def main() -> None:
         "cta": {"youtube": s["cta"]["youtube"],
                 "nextPart": s["cta"]["nextPart"].replace("{next}", str(a.part + 1)) if a.part < total else "",
                 "channel": s["channel"]["youtube"]},
-        "showBadge": True, "hook": part.get("hook"), "audio": rel_audio, "lines": lines,
+        "showBadge": s.get("badge", True), "hook": part.get("hook"), "audio": rel_audio, "lines": lines,
     }
 
     if a.stills:
