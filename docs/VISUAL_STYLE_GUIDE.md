@@ -83,12 +83,10 @@ hold measuring tape next to), not just stand in front of it.
 ## 2. Environments and creatures, from ref 2
 
 What the reference actually does (observed, not assumed):
-
-- **Flat vector shapes.** Solid fills with a few hard-edged secondary tones and highlight shapes. No photoreal texture,
-  no soft airbrushing on the creatures themselves. The glow is *around* things (bloom/soft halo), not painted into them.
-- **No black outlines on the creatures.** Shape is defined by colour contrast against a dark background, with a lighter or
-  darker same-hue rim and crisp white crescent highlights. *(This differs from the presenter's black outline. Josh asked for
-  "bold outlines"; see Open Question Q1 below before we lock this.)*
+- **Colourful shaded shapes with soft edges.** Solid fills with secondary tones, simple shading and highlight shapes, as in the reference. No photoreal texture.
+  The glow is *around* things (bloom/soft halo), not painted into them.
+- **No thick black outlines on the creatures (locked).** Shape is defined by colour contrast against the dark background, soft edges, and an optional
+  subtle darker same-hue edge or lighter rim, with crisp white crescent highlights. Black outlines belong only to the presenter and the UI frames (section 5).
 - **Exaggerated proportions:** oversized heads, bulging eyes, big mouths and teeth, stylised fins as fans of simple shapes.
   A pattern of spots/dots on skin (octopus), segmented stripes (fish belly), teeth drawn as simple white triangles.
 - **Eyes:** one large round eye with a coloured iris, dark pupil and a tiny white glint. Always readable at phone size.
