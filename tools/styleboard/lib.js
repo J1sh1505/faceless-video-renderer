@@ -175,40 +175,42 @@ function ufo({ x = 0, y = 0, s = 1 }) {
 // ---------- UI (reference 3): rounded outlined panels, gold numbers, Fredoka titles, Nunito small text.
 const NAVY = '#002A7C', GOLD = '#FDD100';
 let pid = 0;
-function panel(x, y, w, h, title, { tint = ['#1496F7', '#0062D8'], tab = true, tabw } = {}) {
-  const g = `pg${++pid}`; tabw = tabw || Math.max(80, title.length * 12 + 36);
-  let o = `<defs>${lin(g, tint[0], tint[1])}</defs><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="url(#${g})" stroke="${NAVY}" stroke-width="5"/><rect x="${x + 5}" y="${y + 5}" width="${w - 10}" height="${h - 10}" rx="18" fill="none" stroke="#5CC4FF" stroke-opacity=".55" stroke-width="3"/>`;
-  if (tab && title) o += `<rect x="${x + 14}" y="${y - 14}" width="${tabw}" height="30" rx="15" fill="#0A7BEA" stroke="${NAVY}" stroke-width="4"/><text x="${x + 14 + tabw / 2}" y="${y + 8}" text-anchor="middle" class="fr" font-size="18" fill="#fff">${title}</text>`;
+function panel(x, y, w, h, title, { tint = ['#0F73EA', '#0650BE'], tab = true, tabw } = {}) {
+  const g = `pg${++pid}`; tabw = tabw || Math.max(90, title.length * 13 + 40);
+  let sd = (x * 7 + y * 13 + w) | 0; const rnd = () => (sd = (sd * 16807 + 11) % 2147483647) / 2147483647;
+  let bub = ''; for (let i = 0; i < Math.max(4, Math.round(w * h / 9000)); i++) bub += `<circle cx="${f(x + 14 + rnd() * (w - 28))}" cy="${f(y + 14 + rnd() * (h - 28))}" r="${f(2 + rnd() * 5)}" fill="none" stroke="#7FD4FF" stroke-opacity=".35" stroke-width="2"/>`;
+  let o = `<defs>${lin(g, tint[0], tint[1])}</defs><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="24" fill="url(#${g})" stroke="${NAVY}" stroke-width="5"/><rect x="${x + 5}" y="${y + 5}" width="${w - 10}" height="${h - 10}" rx="20" fill="none" stroke="#5CC4FF" stroke-opacity=".6" stroke-width="3"/><path d="M${x + 20},${y + 12} h${w - 40}" stroke="#fff" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/>${bub}`;
+  if (tab && title) o += `<rect x="${x + 14}" y="${y - 18}" width="${tabw}" height="38" rx="19" fill="#0A6BE0" stroke="${NAVY}" stroke-width="4"/><text x="${x + 14 + tabw / 2}" y="${y + 9}" text-anchor="middle" class="fr" font-size="23" fill="#fff">${title}</text>`;
   return o;
 }
 const bigNum = (x, y, txt, size = 54, anchor = 'start') => `<text x="${x}" y="${y}" class="fr" font-size="${size}" fill="${GOLD}" stroke="${NAVY}" stroke-width="${size / 9}" paint-order="stroke" stroke-linejoin="round" text-anchor="${anchor}">${txt}</text>`;
-const small = (x, y, txt, size = 14, anchor = 'start', fill = '#fff') => `<text x="${x}" y="${y}" class="nu" font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`;
+const small = (x, y, txt, size = 19, anchor = 'start', fill = '#fff') => `<text x="${x}" y="${y}" class="nu" font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`;
 
-function depthCounter(x, y, depth, w = 250) {
-  return panel(x, y, w, 90, 'Current Depth:', { tabw: 190 }) + bigNum(x + 22, y + 72, `${depth.toLocaleString('en-US')} m`, 50) + `<path d="M${x + w - 38},${y + 50} l10,0 l0,-4 l12,16 l-12,16 l0,-4 l-10,0Z" fill="#6FE0FF" stroke="${NAVY}" stroke-width="2" transform="rotate(0)" opacity="0"/>` + `<path d="M${x + w - 30},${y + 42} v26 m-9,-9 l9,10 l9,-10" fill="none" stroke="#6FE0FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+function depthCounter(x, y, depth, w = 280) {
+  return panel(x, y, w, 90, 'Current Depth:', { tabw: 190 }) + bigNum(x + 22, y + 72, `${depth.toLocaleString('en-US')} m`, 56) + `<path d="M${x + w - 38},${y + 50} l10,0 l0,-4 l12,16 l-12,16 l0,-4 l-10,0Z" fill="#6FE0FF" stroke="${NAVY}" stroke-width="2" transform="rotate(0)" opacity="0"/>` + `<path d="M${x + w - 30},${y + 42} v26 m-9,-9 l9,10 l9,-10" fill="none" stroke="#6FE0FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 function gauge(x, y, label, reading, pct = 0.7) {
-  const cx = x + 60, cy = y + 66, ang = -130 + pct * 260, n = polar([0, 0], 38, 180 - ang + 0), tip = [cx + 38 * Math.sin(ang * Math.PI / 180), cy - 38 * Math.cos(ang * Math.PI / 180)];
+  const cx = x + 60, cy = y + 80, ang = -130 + pct * 260, n = polar([0, 0], 38, 180 - ang + 0), tip = [cx + 38 * Math.sin(ang * Math.PI / 180), cy - 38 * Math.cos(ang * Math.PI / 180)];
   const arc = (a0, a1, c) => { const p0 = [cx + 46 * Math.sin(a0 * Math.PI / 180), cy - 46 * Math.cos(a0 * Math.PI / 180)], p1 = [cx + 46 * Math.sin(a1 * Math.PI / 180), cy - 46 * Math.cos(a1 * Math.PI / 180)]; return `<path d="M${pt(p0)} A46,46 0 0 1 ${pt(p1)}" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="butt"/>`; };
-  return panel(x, y, 120, 150, label, { tabw: 100, tint: ['#0F6FE0', '#0A4FC0'] }) + `<circle cx="${cx}" cy="${cy}" r="56" fill="#E9F6FF" stroke="${NAVY}" stroke-width="5"/>` + `<circle cx="${cx}" cy="${cy}" r="50" fill="#fff" opacity=".0"/>` + arc(-130, -40, '#2CCBF0') + arc(-40, 30, '#8BE05A') + arc(30, 80, '#FDD100') + arc(80, 130, '#F2413A') +
-    `<line x1="${cx}" y1="${cy}" x2="${f(tip[0])}" y2="${f(tip[1])}" stroke="${NAVY}" stroke-width="7" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="#F2413A" stroke="${NAVY}" stroke-width="3"/>` + bigNum(cx, y + 150 - 8, reading, 17, 'middle').replace('fill="#FDD100"', 'fill="#fff"').replace(/stroke-width="[^"]*"/, 'stroke-width="2.5"');
+  return panel(x, y, 120, 164, label, { tabw: 108, tint: ['#0F6FE0', '#0A4FC0'] }) + `<circle cx="${cx}" cy="${cy}" r="56" fill="#E9F6FF" stroke="${NAVY}" stroke-width="5"/>` + `<circle cx="${cx}" cy="${cy}" r="50" fill="#fff" opacity=".0"/>` + arc(-130, -40, '#2CCBF0') + arc(-40, 30, '#8BE05A') + arc(30, 80, '#FDD100') + arc(80, 130, '#F2413A') +
+    `<line x1="${cx}" y1="${cy}" x2="${f(tip[0])}" y2="${f(tip[1])}" stroke="${NAVY}" stroke-width="7" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="#F2413A" stroke="${NAVY}" stroke-width="3"/>` + bigNum(cx, y + 164 - 8, reading, 21, 'middle').replace('fill="#FDD100"', 'fill="#fff"').replace(/stroke-width="[^"]*"/, 'stroke-width="2.5"');
 }
 function thermo(x, y, reading, warm = 0.25) {
-  const top = y + 26, bot = y + 100, fill = bot - (bot - top) * warm;
-  return panel(x, y, 110, 150, 'Temp', { tabw: 70, tint: ['#0F6FE0', '#0A4FC0'] }) +
+  const top = y + 34, bot = y + 110, fill = bot - (bot - top) * warm;
+  return panel(x, y, 110, 164, 'Temp', { tabw: 70, tint: ['#0F6FE0', '#0A4FC0'] }) +
     `<rect x="${x + 48}" y="${top}" width="14" height="${bot - top}" rx="7" fill="#EAF6FF" stroke="${NAVY}" stroke-width="3.5"/><rect x="${x + 51.5}" y="${fill}" width="7" height="${bot - fill}" rx="3.5" fill="#F2413A"/><circle cx="${x + 55}" cy="${bot + 8}" r="14" fill="#F2413A" stroke="${NAVY}" stroke-width="4"/><circle cx="${x + 51}" cy="${bot + 4}" r="4" fill="#fff" opacity=".7"/>` +
-    `<text x="${x + 55}" y="${y + 143}" text-anchor="middle" class="fr" font-size="18" fill="#fff" stroke="${NAVY}" stroke-width="3" paint-order="stroke">${reading}</text>`;
+    `<text x="${x + 55}" y="${y + 157}" text-anchor="middle" class="fr" font-size="22" fill="#fff" stroke="${NAVY}" stroke-width="3.5" paint-order="stroke">${reading}</text>`;
 }
 function depthScale(x, y, h, depthFrac, zones = true) {
   const g = `ds${++pid}`; const marks = [[0, '0 m'], [0.12, '200 m'], [0.36, '1,000 m'], [0.62, '4,000 m'], [0.82, '6,000 m'], [1, '10,935 m']];
   let o = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00D3FE"/><stop offset=".45" stop-color="#2F7BEF"/><stop offset="1" stop-color="#5F1EEC"/></linearGradient></defs>`;
   o += `<rect x="${x}" y="${y}" width="16" height="${h}" rx="8" fill="url(#${g})" stroke="${NAVY}" stroke-width="4"/>`;
-  marks.forEach(([m, t]) => { const yy = y + m * h; o += `<line x1="${x + 16}" y1="${yy}" x2="${x + 34}" y2="${yy}" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="${x + 40}" y="${yy + 5}" class="nu" font-size="14" fill="#fff" stroke="${NAVY}" stroke-width="3" paint-order="stroke">${t}</text>`; });
+  marks.forEach(([m, t]) => { const yy = y + m * h; o += `<line x1="${x + 16}" y1="${yy}" x2="${x + 34}" y2="${yy}" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="${x + 40}" y="${yy + 5}" class="nu" font-size="19" fill="#fff" stroke="${NAVY}" stroke-width="3.5" paint-order="stroke">${t}</text>`; });
   const my = y + depthFrac * h; o += `<circle cx="${x + 8}" cy="${my}" r="12" fill="${GOLD}" stroke="${NAVY}" stroke-width="4"/>`;
   return o;
 }
 function label(x, y, name, sub) {
-  return `<text x="${x}" y="${y}" class="nu" font-size="17" fill="#fff" stroke="#0B1030" stroke-opacity=".4" stroke-width="3" paint-order="stroke">${name}</text>` + (sub ? `<text x="${x}" y="${y + 18}" class="nu" font-size="13" fill="#CFE7FF" stroke="#0B1030" stroke-opacity=".4" stroke-width="3" paint-order="stroke">${sub}</text>` : '');
+  return `<text x="${x}" y="${y}" class="nu" font-size="22" fill="#fff" stroke="#0B1030" stroke-opacity=".4" stroke-width="3" paint-order="stroke">${name}</text>` + (sub ? `<text x="${x}" y="${y + 23}" class="nu" font-size="17" fill="#CFE7FF" stroke="#0B1030" stroke-opacity=".4" stroke-width="3" paint-order="stroke">${sub}</text>` : '');
 }
 const ICONS = {
   bulb: (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="${GOLD}" stroke="${NAVY}" stroke-width="3.5"/><rect x="${x - 6}" y="${y + 11}" width="12" height="9" rx="3" fill="#C8CED8" stroke="${NAVY}" stroke-width="3"/>`,
@@ -218,15 +220,15 @@ const ICONS = {
 };
 function factCard(x, y, w, h, title, line, big, icon = '') {
   const tw = Math.max(110, title.length * 12 + 40);
-  return panel(x, y, w, h, title, { tabw: tw }).replace(`<rect x="${x + 14}"`, `<rect x="${x + 34}"`).replace(`<text x="${x + 14 + tw / 2}"`, `<text x="${x + 34 + tw / 2}"`) + (ICONS[icon] ? ICONS[icon](x + 22, y + 2) : '') + small(x + 18, y + 46, line, 17) + (big ? bigNum(x + 18, y + h - 22, big, 44) : '');
+  return panel(x, y, w, h, title, { tabw: tw }).replace(`<rect x="${x + 14}"`, `<rect x="${x + 34}"`).replace(`<text x="${x + 14 + tw / 2}"`, `<text x="${x + 34 + tw / 2}"`) + (ICONS[icon] ? ICONS[icon](x + 22, y + 2) : '') + small(x + 18, y + 50, line, 20) + (big ? bigNum(x + 18, y + h - 22, big, 52) : '');
 }
 function locationMap(x, y, w, h, tag, pinx = 0.66, piny = 0.55) {
   return panel(x, y, w, h, 'Location', { tabw: 100, tint: ['#1496F7', '#0A6AE0'] }) + `<g transform="translate(${x + 12},${y + 24}) scale(${(w - 24) / 150})"><path d="M10,22 q12,-14 30,-6 q10,8 4,18 q-8,10 -4,22 q-4,10 -16,4 q-8,-12 -20,-14 q-6,-12 6,-24Z" fill="#35B04A"/><path d="M70,18 q16,-10 34,-2 q10,10 18,8 q6,10 -4,16 q-10,2 -8,12 q-12,14 -22,2 q-4,-14 -16,-20 q-4,-8 -2,-16Z" fill="#35B04A"/><path d="M100,62 q20,-4 32,4 q4,10 -10,14 q-18,4 -24,-6Z" fill="#35B04A"/></g>` +
-    `<path d="M${x + w * pinx},${y + h * piny + 14} c-12,-12 -12,-22 0,-24 c12,2 12,12 0,24Z" fill="#F2413A" stroke="${NAVY}" stroke-width="2.5"/>` + `<rect x="${x + w / 2 - 62}" y="${y + h - 28}" width="124" height="22" rx="11" fill="#0A4FC0" stroke="${NAVY}" stroke-width="3"/><text x="${x + w / 2}" y="${y + h - 12}" text-anchor="middle" class="fr" font-size="15" fill="#fff" stroke="${NAVY}" stroke-width="3" paint-order="stroke">${tag}</text>`;
+    `<path d="M${x + w * pinx},${y + h * piny + 14} c-12,-12 -12,-22 0,-24 c12,2 12,12 0,24Z" fill="#F2413A" stroke="${NAVY}" stroke-width="2.5"/>` + `<rect x="${x + w / 2 - 75}" y="${y + h - 32}" width="150" height="26" rx="13" fill="#0A4FC0" stroke="${NAVY}" stroke-width="3"/><text x="${x + w / 2}" y="${y + h - 13}" text-anchor="middle" class="fr" font-size="18" fill="#fff" stroke="${NAVY}" stroke-width="3" paint-order="stroke">${tag}</text>`;
 }
 function chips(x, y, items) {
   let o = panel(x, y, 190, 36 + items.length * 34, 'Quick Jump', { tabw: 140 });
-  items.forEach((t, i) => o += `<rect x="${x + 16}" y="${y + 28 + i * 34}" width="158" height="26" rx="10" fill="#1B6FD0" stroke="${NAVY}" stroke-width="3"/>` + small(x + 56, y + 47 + i * 34, t, 14, 'start') + `<circle cx="${x + 36}" cy="${y + 41 + i * 34}" r="7" fill="${['#8BD3FF', '#FFD34A', '#FF9A5A', '#B9A5FF'][i % 4]}"/>`);
+  items.forEach((t, i) => o += `<rect x="${x + 16}" y="${y + 28 + i * 34}" width="158" height="26" rx="10" fill="#1B6FD0" stroke="${NAVY}" stroke-width="3"/>` + small(x + 52, y + 48 + i * 34, t, 18, 'start') + `<circle cx="${x + 36}" cy="${y + 41 + i * 34}" r="7" fill="${['#8BD3FF', '#FFD34A', '#FF9A5A', '#B9A5FF'][i % 4]}"/>`);
   return o;
 }
 

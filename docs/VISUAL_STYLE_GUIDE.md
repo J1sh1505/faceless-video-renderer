@@ -185,7 +185,10 @@ Reference 3 sets the interface look. Observed:
    the navy outline and Fredoka/Nunito text stay constant, so the interface belongs to the world at every depth.
 4. **Motion:** panels pop in with a small overshoot and bob slightly; counters tick smoothly; they leave quickly. No snapping, no glassmorphism,
    no corporate dashboards, no realistic instruments.
-5. **Readability on phones:** minimum label size equals roughly 3% of frame height for 9:16 Shorts; at most 3 text lines per panel.
+5. **Readability on phones (v2, from design critique):** body text at least 19 px on a 720 p frame (about 2.6% of frame height), titles and tabs 23 px or more, numbers 50 px or more.
+   Panel fills run `#0F73EA` to `#0650BE` so white text keeps at least 4.5:1 contrast (the lighter `#1496F7` top of reference 3 only reaches 3.1:1, so it is not used under text).
+   Zone cards under white text use `#1573D8` or darker. At most 3 text lines per panel.
+5b. **Panel texture:** each panel carries a glossy top highlight, an inner light rim and a few faint bubble rings, to match reference 3's watery feel.
 6. **Facts shown in mockups are placeholders.** Numbers in reference 3 (e.g. "~369x", "5 metres", "1,000 times") illustrate the layout only; every real value on
    screen comes from the verified source list.
 
