@@ -262,3 +262,6 @@ Josh approved the Part 1 result. These are now the permanent method for future p
 - Sprite sheets `marine_snow` and `vent_shrimp` are sliced by alpha projection (`ms_r*_c*`, `vs_r*_c*`); the last shrimp row merges and is not used.
 - Verified facts used: Cuvier's beaked whale record dive 2,992 m (Schorr et al., PLOS ONE 2014) and 222 min dive (Quick et al., J. Exp. Biol. 2020); vent water over 300 C (NOAA reports up to about 340 C); Titanic wreck about 3,800 m; average ocean depth about 3,700 m. Colossal squid length (about 10 m) is an estimate and is labelled as one. Pressure at 4,000 m is computed as about 1 + depth/10.1 = about 397 atm.
 - Not independently sourced, so not claimed on screen: temperature at 1,000 m.
+
+### Part 4 build note (from Josh)
+- Whenever the submarine is on screen in Part 4, make it look like it is driving downwards: nose pitched down about 12 to 18 degrees with a slight bob, propeller bubbles trailing up and back, the headlight beam angled down, and the background layers, marine snow and sea floor scrolling upwards (parallax) as the depth counter rises. Ease the pitch level when it stops at a stop-and-look beat (whale fall, wreck).
