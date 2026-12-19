@@ -1,24 +1,36 @@
 # VISUAL STYLE GUIDE: educational cartoon channel
 
-**Status: DRAFT v0.1, awaiting Josh's approval. Nothing here is locked until the approval gate in
+**Status: DRAFT v0.2 (Josh's decisions on outlines, glow, fonts and reference 3 incorporated), awaiting approval of the combined direction. Nothing here is locked until the approval gate in
 `docs/VISUAL_APPROVAL_WORKFLOW.md` is passed.** After approval, this file is the single source of truth.
 
 ## 0. Authority and how to use this file
 
-Two reference images are the visual authority. They live in `docs/visual-references/`:
+Three reference images are the visual authority. They live in `docs/visual-references/` (numbered as Josh numbers them):
 
 | File | Role |
 |---|---|
-| `ref2-stickman-presenter.jpg` | **Presenter.** Plain stick-man, goggles variant, helmet-and-visor variant. |
-| `ref1-environment-creatures.jpg` | **World.** Deep-sea scene: dumbo octopus, anglerfish, grenadier fish, crabs, seabed, tiny labels. |
+| `ref1-stickman-presenter.jpg` | **Reference 1, presenter.** Plain stick-man, goggles variant, helmet-and-visor variant. |
+| `ref2-environment-creatures.jpg` | **Reference 2, world.** Deep-sea scene: dumbo octopus, anglerfish, grenadier fish, crabs, seabed, tiny labels. |
+| `ref3-educational-ui.jpg` | **Reference 3, educational interface.** Depth scale, depth counter, pressure and temperature gauges, location map, size comparison, fact cards, quick-jump menu. |
 
 If this document and a reference image disagree, the image wins and this document gets fixed (with Josh's say-so).
-The look is: **a simple 2D stick-man presenter walking through colourful, flat-vector, glowing cartoon worlds.**
+The look is: **a simple 2D stick-man presenter in colourful, soft-edged, glowing cartoon worlds, explained through a rounded, outlined cartoon interface.**
 Not photoreal, not generic 3D, not slideshow PowerPoint, not preschool.
 
 Note: the older three.js "In this town" blocky 3D look elsewhere in this repo is a different channel. It must not leak into this one.
 
-## 1. The presenter ("the stick-man"), from ref 2
+## 0b. Locked decisions from Josh (19 Dec 2026)
+
+1. **Creature outlines:** keep the outline-free illustrated style of reference 2: colourful shapes, shading, soft edges. Subtle darker same-hue
+   edges for definition are allowed; **no thick black outlines on creatures.** The stick-man keeps his distinctive black outline.
+2. **Presenter on dark water:** a soft pale glow behind him is allowed, subtle, **only when needed for visibility**. It must not look like a
+   neon effect and must not change his appearance (his lines stay black, head stays peach).
+3. **Fonts:** **Fredoka** for headings, titles and prominent numbers. **Nunito** for smaller labels, descriptions and supporting text.
+4. **Reference 3 is the visual design reference for the interface.** It is a style reference, not a requirement to show every component at once.
+   The UI adapts to the scene, stays readable and never covers the action.
+5. Nothing goes into full production until Josh approves the combined direction (ref 1 + ref 2 + ref 3).
+
+## 1. The presenter ("the stick-man"), from ref 1
 
 Observed in the reference (measurements are relative so they work at any resolution):
 
@@ -34,6 +46,7 @@ Observed in the reference (measurements are relative so they work at any resolut
 - **Line weight:** all body lines are one weight, black (`#0A0A0A`), about 0.06 H thick (outline on the head matches
   limb thickness). Constant thickness, no taper, no brush texture.
 - **Colour:** only black line and the peach head. Nothing else on the body, ever.
+- **Dark backgrounds:** see section 3 (subtle pale glow, only when needed).
 - **Ground:** in the reference he stands on a thick black ground line over a tan strip (`#C5B5A5`) on an off-white backdrop
   (`#F9FBFA`). That is a studio/turnaround setting, not the episode look; see section 3.
 
@@ -67,7 +80,7 @@ hold measuring tape next to), not just stand in front of it.
 3. No added fingers, clothes, hair or shoes in the base design.
 4. One master asset (`assets/characters/stickman/master`), read-only. Scenes reference it, never copy-edit it.
 
-## 2. Environments and creatures, from ref 1
+## 2. Environments and creatures, from ref 2
 
 What the reference actually does (observed, not assumed):
 
@@ -91,7 +104,7 @@ Global rule: every episode palette = **one dark background family + 3 to 5 satur
 
 **Presenter / paper:** line `#0A0A0A`, skin `#F4DEC6`, paper `#F9FBFA`, ground `#C5B5A5`, goggle lens `#B8EC8A`.
 
-**Deep ocean (from ref 1):**
+**Deep ocean (from ref 2):**
 
 | Role | Hex (approx.) |
 |---|---|
@@ -106,7 +119,7 @@ Global rule: every episode palette = **one dark background family + 3 to 5 satur
 | Crab mint | `#9ECEB6` |
 
 **Per-zone shift (ocean episode):** the water gets darker as he descends. Sunlight zone: bright turquoise to aqua
-(still the same flat-vector look, lighter base). Twilight: blue to indigo. Midnight, abyssal, hadal: the ref 1 palette,
+(still the same flat-vector look, lighter base). Twilight: blue to indigo. Midnight, abyssal, hadal: the ref 2 palette,
 getting closer to black. Each zone gets one named palette file; only the background and glow hues change, the
 creature rules stay the same.
 
@@ -115,9 +128,9 @@ Future subjects (space, prehistoric, earth core) each get their own palette in t
 
 ## 3. Composition: presenter in the world
 
-- The stick-man is drawn on top of illustrated environments. Where it is both on a bright seabed and on a dark ocean
-  scene, give him a **soft light rim / shadow-free halo only if needed for legibility** (white or pale-cyan glow ring around
-  the black lines). Do not add outlines to him beyond the black he already has, and do not recolour him.
+- The stick-man is drawn on top of illustrated environments. On dark water he may get a **soft, pale (near-white to pale-cyan) glow behind him,
+  low opacity, wide and blurred**, used only when the black lines would otherwise be hard to read. No hard rim, no saturated or coloured neon, no pulsing.
+  His lines stay black and his head stays peach; the glow is a background effect, not a change to the character.
 - Scale: the stick-man reads as a person next to creatures; size comparisons (whale vs bus vs Eiffel Tower) use
   true relative scale and are the one place accuracy beats cuteness.
 - Underwater: no bubbles from his mouth unless intended; he floats/swims with goggles on in ocean episodes.
@@ -129,40 +142,61 @@ Future subjects (space, prehistoric, earth core) each get their own palette in t
 | Element | Rule |
 |---|---|
 | Presenter | Uniform black line, round caps, ~0.06 H. |
-| Creatures and scenery | Flat colour shapes, no black outline (pending Q1), same-hue rim light, white highlight crescents, spots as decoration. |
+| Creatures and scenery | Colourful shaded shapes with soft edges, no black outline (locked), subtle darker same-hue edge for definition, same-hue rim light, white highlight crescents, spots as decoration. |
 | Gradients | Allowed on backgrounds (vertical depth fade) and glow halos only. |
 | Shading | No realistic lighting, no physically based materials, no photo textures. |
 | Edges | Crisp, vector-clean. Anti-aliased, never blurry except depth-of-field on far background layers and glow. |
 | Shadows | None cast by the presenter. Soft darkening only, to suggest depth. |
 
-## 5. Educational UI components (must look illustrated, same world)
+## 5. Educational UI components, from reference 3
 
-Everything below is drawn in the same flat-vector cartoon language. Never use a corporate dashboard look,
-realistic instrument dials, glossy glass or neumorphic panels.
+Reference 3 sets the interface look. Observed:
 
-- **Depth scale (left edge):** a vertical ruler built like a hand-drawn tape: chunky tick marks, round-capped lines,
-  numerals in the title font. Current-depth marker is a chunky arrow or small bubble-shaped badge. Colours: off-white ticks
-  and numerals on translucent dark strip; zone bands tinted in each zone's accent.
-- **Depth counter:** big rounded number in the title font with a unit tag ("m"), in a pill or bubble badge that bobs slightly.
-- **Pressure gauge:** a cartoon dial: thick circular body with a coloured rim (the zone accent), chunky pointer,
-  3 clear colour bands (green, yellow, red), no tiny text. Presenter may hold it.
-- **Thermometer:** simple tube with a bulb and a bold mercury fill that changes colour (warm orange to icy cyan).
-- **Mini-map:** a little cartoon ocean cross-section with a bobbing dot (or a mini stick-man head) at current depth.
-- **Animal labels:** small white label, rounded geometric sans-serif, with an optional hand-drawn leader line. Name first;
-  depth range and size in a second line only when the narration talks about it.
-- **Size-comparison props:** familiar objects (bus, Eiffel Tower, person) drawn in the same flat-vector style with the
-  same palette; true to scale.
-- **Source tag:** tiny bottom-corner text (e.g. "NOAA") in the label style; full references go in the description.
-- **Icons:** thick-rounded, 2 to 3 flat colours, no outlines unless it is on the presenter's paper-coloured background.
-- **Motion:** UI elements ease in with a small overshoot, never snap. No glassmorphism, no drop shadows beyond a faint glow.
+- **Rounded outlined panels:** every panel is a chunky rounded rectangle with a thick dark-navy outline (`#002A7C`), a slightly lighter inner bevel/edge
+  highlight, a mid-blue fill (`#0078E3`, brighter `#0584F9` edge) and a subtle top-down gradient. They look like cartoon sticker cards, not glass.
+- **Title tabs:** each panel has a small pill tab overlapping its top edge (e.g. "Pressure", "Size Comparison", "Fun Fact!") with white Fredoka text on bright blue.
+- **Big numbers:** gold/yellow (`#F0DA37` to `#FDD100`) Fredoka numerals with a dark outline and a tiny arrow or unit tag ("3,688 m", "10,935 m", "71%").
+- **Text:** white, dark-outlined where over art. Titles and numbers in Fredoka, small captions in Nunito.
+- **Icon per panel:** a small colour-flat cartoon icon (sun, jellyfish, trophy, lightbulb, star, warning mark, submarine, duck), thick rounded shapes, no realism.
+- **Tiny creature icons** beside zone names use the outline-free creature style of ref 2.
+- **Accent colours:** gold for numbers and trophies, red for danger (thermometer, "Extreme Pressure!" mark, `#F83134`/`#C4213E`),
+  green for land/maps, the zone colour for the depth scale.
 
-## 6. Typography
+### Components (all drawn in this language)
 
-- **Labels and body text:** a rounded geometric sans-serif, white on dark (the reference labels look like a Nunito/Quicksand
-  style face; final font is chosen at approval from free, open-licence faces, e.g. Nunito or Fredoka).
-- **Titles, counters, chapter cards:** the same family in a heavier weight; big, rounded, short.
-- **Subtitles:** white text with a dark rounded plate or soft stroke for legibility; max 2 lines; synced to narration.
-- All text must be spelled and number-checked in QC. No decorative or script fonts. Licence of every font recorded in `docs/SKILLS.md`-style notes.
+| Component | Spec |
+|---|---|
+| **Depth scale** (left edge) | Tall rounded bar with chunky tick marks and metre labels (0, 200, 1,000, 4,000, 6,000, 10,935 m). Gradient from cyan (surface) to purple (deepest). Zone name cards hang off it, each with its depth range and a small creature icon. Current depth is a bubble marker on the bar. |
+| **Depth counter** | Panel with title tab "Current Depth:" and a big gold number + "m", with a small down arrow while descending. Number counts smoothly. |
+| **Pressure gauge** | Round dial in a thick rim, 3 colour bands (cyan to green, yellow, red), chunky needle, one short readout under it (e.g. "~369x surface"). Presenter may hold it. |
+| **Temperature gauge** | Thermometer with round red bulb and red mercury (cooling shifts toward icy blue), readout such as "~4°C". |
+| **Location indicator** | Small framed world map in flat green on blue with a red pin and a one-word tag ("Ocean", "Mariana Trench"). |
+| **Size comparison** | Panel with the animal and familiar objects (bus, person) drawn to true relative scale, each with a speech-bubble style label (name and size). |
+| **Fact card** | Panel with icon tab ("Ocean Facts", "Fun Fact!", "Extreme Pressure!", "Deepest Point"), one short line, one big number or picture. One fact per card. |
+| **Quick-jump / chapter chips** | Stacked small rounded buttons with an icon (Marine Life, Landmarks, Shipwrecks, More Facts). Optional, mainly for the long-form chapter cards. |
+| **Animal label** | Small white Nunito label with optional leader line; name first, depth/size on a second line only when narrated. |
+| **Source tag** | Tiny bottom-corner text (e.g. "NOAA") in the label style; full references in the description. |
+
+### Adaptive rules (important)
+
+1. **Not everything at once.** Show only components the narration needs: usually the depth scale and one or two others. A scene with a creature
+   close-up may show only the label. Hero moments (Challenger Deep) may take a full card.
+2. **Never block the action.** Keep UI in the edge safe zones (left strip, top corners, bottom third), keep the presenter and the focal creature
+   clear, and shrink or slide panels away when something important enters the frame.
+3. **Integrated, not pasted:** panel fills are tinted toward the current zone palette (brighter blue near the surface, indigo to near-black deep down),
+   the navy outline and Fredoka/Nunito text stay constant, so the interface belongs to the world at every depth.
+4. **Motion:** panels pop in with a small overshoot and bob slightly; counters tick smoothly; they leave quickly. No snapping, no glassmorphism,
+   no corporate dashboards, no realistic instruments.
+5. **Readability on phones:** minimum label size equals roughly 3% of frame height for 9:16 Shorts; at most 3 text lines per panel.
+6. **Facts shown in mockups are placeholders.** Numbers in reference 3 (e.g. "~369x", "5 metres", "1,000 times") illustrate the layout only; every real value on
+   screen comes from the verified source list.
+
+## 6. Typography (locked)
+
+- **Fredoka** (rounded, heavy): headings, titles, chapter cards, panel tabs, depth counter and other prominent numbers.
+- **Nunito:** smaller labels, descriptions, subtitles and supporting information.
+- Both are SIL Open Font Licence, free to use. White text on dark/blue, dark outline or plate when over busy art. Max 2 lines for subtitles.
+- No script or decorative fonts. All text spell- and number-checked in QC.
 
 ## 7. Animation principles
 
@@ -193,14 +227,10 @@ realistic instrument dials, glossy glass or neumorphic panels.
 - Corporate infographic or modern dashboard panels, glossy skeuomorphic gauges.
 - Cute-baby / preschool styling (huge sparkly eyes, pastel everything, rainbow gradients).
 - New characters that look like the presenter but different (no recolouring or redesign).
-- Black-outlined creatures if Q1 is answered "keep flat" (and vice versa).
+- Thick black outlines around creatures.
 - Copies of other creators' mascots or characters, or any trademarked IP (see CLAUDE.md content rules).
 
-## Open questions (need Josh's decision before lock)
+## Open points before the combined direction is approved
 
-- **Q1: Outlines on creatures.** Ref 1 has no black outlines on the animals; your brief asks for "strong outlines". Default
-  here: flat shapes with crisp same-hue rims, as in the image. Alternative: add a thin darker-hue outline on creatures.
-- **Q2: Presenter on dark water.** Black line on a dark background is invisible. Default: pale halo behind the
-  presenter. Alternative: presenter always sits on a lighter "bubble" backdrop or his lines turn white underwater (this would be a
-  redesign, so it needs your permission).
-- **Q3: Fonts.** Default proposal: Nunito / Fredoka (SIL OFL). OK?
+- **Zone tinting of UI panels** (section 5, rule 3) is my reading of how reference 3's bright blue should coexist with reference 2's dark deep sea. The style board will show both so you can confirm.
+- Exact hex values are sampled from phone screenshots; they are confirmed or adjusted at the style-board gate.

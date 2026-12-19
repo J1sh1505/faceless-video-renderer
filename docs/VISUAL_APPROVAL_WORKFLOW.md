@@ -1,11 +1,11 @@
 # Visual approval and regression workflow
 
-Applies to the educational cartoon channel. Goal: Josh's two reference images stay the authority, and nothing
+Applies to the educational cartoon channel. Goal: Josh's three reference images (stick-man, environments and creatures, educational UI) stay the authority, and nothing
 scales up until the look is approved.
 
 ## Gates
 
-1. **G0, docs (now).** `VISUAL_STYLE_GUIDE.md`, this file, and the CLAUDE.md rules. Josh answers Q1 to Q3 in the guide.
+1. **G0, docs (now).** `VISUAL_STYLE_GUIDE.md`, this file, and the CLAUDE.md rules. Q1 to Q3 are answered and recorded in the guide (section 0b).
 2. **G1, style board.** One still image sheet: the presenter (plain, goggles, helmet) in 6 expressions and 6 poses, 3 creatures
    (octopus, anglerfish, one fish), one environment per two zones, and every UI component. Rendered, placed next to the
    reference images, and annotated with a pass/fail list against the guide. Josh approves, or sends corrections.
@@ -23,7 +23,7 @@ what was corrected, and one explicit question: approve or revise?
 Checklist run against `docs/visual-references/`:
 - Presenter: head circle, 40% head ratio, black uniform line, eye pills, smile arc, no hands/feet, peach fill only.
 - Creatures: flat vector, glow, exaggerated shapes, same palette family as ref 1.
-- UI: illustrated, same fonts and colours, nothing corporate or realistic.
+- UI: matches ref 3 (rounded outlined panels, gold numbers, Fredoka/Nunito), adaptive and not covering the action, nothing corporate or realistic.
 - Palette: only guide colours; per-zone darkening applied.
 - Photoreal/3D/stock leakage: none.
 

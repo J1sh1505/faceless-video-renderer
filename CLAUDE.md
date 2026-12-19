@@ -19,10 +19,11 @@
 Applies to every visual asset for the educational channel (ocean depth, space, earth core, timelines...).
 
 - Before creating or changing any visual asset, read `docs/VISUAL_STYLE_GUIDE.md`. It is the permanent spec.
-- The two images in `docs/visual-references/` are the primary visual authority. Look at them again whenever designing a new element;
+- The three images in `docs/visual-references/` (ref 1 stick-man, ref 2 environments and creatures, ref 3 educational UI) are the primary visual authority. Look at them again whenever designing a new element;
   if the guide and the images disagree, the images win.
 - Reuse approved character, environment and UI assets. Keep proportions, colours and outlines identical to the guide.
 - Do not introduce unrelated styles. Never replace the illustrated cartoon aesthetic with photorealism, stock footage or generic 3D.
+- Creatures have no thick black outlines; the stick-man keeps his black outline. Fonts: Fredoka for headings/numbers, Nunito for labels.
 - Never redesign the stick-man without Josh's explicit permission. Accessories are overlays; the master character is read-only.
 - Educational UI (depth scale, gauges, labels, icons) must be drawn in the same illustrated style, never a corporate dashboard.
 - Follow `docs/VISUAL_APPROVAL_WORKFLOW.md`: build a small prototype, render previews, compare with the references, list
