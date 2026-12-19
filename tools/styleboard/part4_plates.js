@@ -122,7 +122,7 @@ function frame(t) {
   }
   if (sc === 'trench') { face = faceAt(t, 'surprised'); ui += slide(T.J.s + .5, t, [0, -140], tabPill(W / 2 - 200, 112, 400, 'Hadal zone below 6,000 m'), T.K.s - .1); boxes.push(['tab', [W / 2 - 200, 112, 400, 46]]); }
   if (sc === 'end') {
-    const tT = T.K.s + .6; if (t > tT) addUI('next', [862, 370, 386, 200], slide(tT, t, [0, 140], U.panel(870, 390, 370, 170, 'Up Next', 150) + U.label(894, 450, 'The Mariana Trench', 29) + U.label(894, 486, '6,000 \u2013 11,000 m down', 23, '#BFEFFF') + U.label(894, 518, 'the deepest place on Earth', 23, '#BFEFFF') + `<path d="M1190,450 l22,17 l-22,17" stroke="${GOLD}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`));
+    const tT = T.K.s + .6; if (!process.env.MERGED && t > tT) addUI('next', [862, 370, 386, 200], slide(tT, t, [0, 140], U.panel(870, 390, 370, 170, 'Up Next', 150) + U.label(894, 450, 'The Mariana Trench', 29) + U.label(894, 486, '6,000 \u2013 11,000 m down', 23, '#BFEFFF') + U.label(894, 518, 'the deepest place on Earth', 23, '#BFEFFF') + `<path d="M1190,450 l22,17 l-22,17" stroke="${GOLD}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`));
     face = faceAt(t, 'laugh');
   }
   // sub, beam, presenter

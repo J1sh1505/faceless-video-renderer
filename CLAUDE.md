@@ -43,3 +43,10 @@ Invoke these during production; they hold the permanent rules:
 - Also use `remotion-best-practices` for Remotion code and `skill-creator` when changing these skills.
 - Use illustrated plates and separable creature parts rather than code-drawn basic shapes. Every generated image goes to Josh
   in a contact sheet for approval before it enters a video.
+
+## Channel voice (permanent, chosen by Josh)
+
+- Every video uses the same narrator: Kokoro `af_heart` (the warm female voice, sample "D"), speed 1.0 (never sped up), gap 0.1 s between lines.
+- Post chain on the voice track (baked into `tools/styleboard/part1_voice.py` as `VOICE_POST`): `highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,equalizer=f=3200:t=q:w=1:g=2`. Loudness is normalised once on the final mix to -16 LUFS (TP -1.5).
+- Script JSON for a part sets `"voice": "af_heart", "speed": 1.0`. Do not switch voice or speed without Josh's say-so. Free local voices only; no paid voice services.
+- Write for the ear: short sentences, one idea per line, numbers spelled out, and a pause before reveals. Merged-video scripts do not say "Welcome back" or "Up next" (those belong only to the standalone versions).

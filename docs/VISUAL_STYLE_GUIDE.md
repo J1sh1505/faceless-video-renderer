@@ -278,3 +278,8 @@ Josh approved the Part 1 result. These are now the permanent method for future p
 - Verified: Challenger Deep about 10,935 m (Royal Museums Greenwich); first descent Don Walsh and Jacques Piccard, 23 Jan 1960, Trieste; James Cameron solo, 25 Mar 2012; deepest fish filmed 8,336 m, Pseudoliparis snailfish off Japan, depth limit hypothesis about 8,200 to 8,400 m (Natural History Museum); plastic litter reported at the bottom (2019 dive reports; sources disagree on the exact finder and depth, so the video says only that plastic litter has been found); hadal zone 6,000 to 11,000 m (WHOI). Pressure at 10,300 m computed as about 1,020 atm. "Fewer than a hundred people" is a safe bound (about 27 people by 2022 per the Wikipedia list). The Moon comparison was dropped because it is no longer reliable.
 - Plates: 13 of 15 usable. `everest_flip` (optional) arrived truncated and `bubble_trail` (optional) is missing; neither is used.
 - The ocean series ends here (Parts 1 to 5). The tease points to the next series, Earth's core.
+
+### Channel voice and merged video (permanent)
+- Narrator: Kokoro `af_heart`, speed 1.0, gap 0.1 s, with the `VOICE_POST` chain in `tools/styleboard/part1_voice.py`; final mix normalised to -16 LUFS. This replaced the earlier `am_michael` at 1.12x, which sounded robotic.
+- Each part has two scripts: `partN_full.json` (standalone, with "Welcome back" and "Up Next") and `partN_merged.json` (continuous, no recap lines). Renderers take `MERGED=1` to drop the Up Next panels.
+- The full video joins the merged renders with a 12-frame cross-dissolve at each join and one continuous audio mix (voice and cue tracks offset into one timeline, music and ambience generated once).

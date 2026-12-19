@@ -28,7 +28,9 @@ for it in script['items']:
 tail = script.get('tail', 1.5); chunks.append(np.zeros(int(tail * SR), np.float32)); t += tail
 voice = np.concatenate(chunks)
 sf.write(out / 'voice24k.wav', voice, SR)
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(out / 'voice24k.wav'), '-ar', '44100', str(out / 'voice.wav')], check=True)
+# channel voice post chain (Kokoro af_heart, speed 1.0): trim rumble, gentle compression, a little presence. Loudness is normalised on the final mix.
+VOICE_POST = 'highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,equalizer=f=3200:t=q:w=1:g=2'
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(out / 'voice24k.wav'), '-af', VOICE_POST, '-ar', '44100', str(out / 'voice.wav')], check=True)
 # lip-flap envelope: speech energy per video frame
 n = int(SR / FPS); env = [float(np.sqrt(np.mean(voice[i:i + n] ** 2))) for i in range(0, len(voice), n)]
 mx = max(env) or 1; env = [round(e / mx, 3) for e in env]

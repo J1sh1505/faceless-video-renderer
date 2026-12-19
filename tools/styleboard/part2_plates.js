@@ -174,7 +174,7 @@ function frame(t) {
   if (sc === 'dark') { face = faceAt(t, 'neutral'); }
   if (sc === 'end') {
     const k = seg(t, T.M.s, TOTAL - .6); st.push(I('greenland_shark', lerp(-420, 1500, eio(k)), 440 + 14 * Math.sin(t * 1.1), 600, { op: clamp(seg(t, T.M.s, T.M.s + .8)) }));
-    const tT = T.M.s + .8; if (t > tT) addUI('next', [862, 380, 386, 180], slide(tT, t, [0, 140], U.panel(870, 410, 370, 140, 'Up Next', 150) + U.label(894, 470, 'The Midnight Zone', 31) + U.label(894, 506, '1,000 – 4,000 m down', 23, '#BFEFFF') + `<path d="M1170,470 l24,18 l-24,18" stroke="${GOLD}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`));
+    const tT = T.M.s + .8; if (!process.env.MERGED && t > tT) addUI('next', [862, 380, 386, 180], slide(tT, t, [0, 140], U.panel(870, 410, 370, 140, 'Up Next', 150) + U.label(894, 470, 'The Midnight Zone', 31) + U.label(894, 506, '1,000 – 4,000 m down', 23, '#BFEFFF') + `<path d="M1170,470 l24,18 l-24,18" stroke="${GOLD}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`));
   }
   st.push(...afterFg.slice(0, 0));
   st.push(S(PHs(pxx, pyy, Hh, pose, face, { fins: true }))); prBox(pxx, pyy + 40, Hh, 1.7); st.push(...afterFg);

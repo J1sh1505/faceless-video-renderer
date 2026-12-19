@@ -263,7 +263,7 @@ function frame(t) {
     st.push(S(`<rect width="${W}" height="${H}" fill="#04052E" opacity="${f1(.25 * seg(t, a, e) * 100) / 100}"/>`));
     addUI('counter', [900, 22, 340, 84], counterUI(a - .3, t, `${Math.round(dd)} m`)); addUI('scale', [14, 54, 250, 580], scaleUI(a - .2, t, dd, 400, [0, 100, 200, 300, 400]));
     addUI('zone', [330, 22, 290, 84], slide(a, t, [0, -120], tw > .5 ? U.zoneChip(330, 22, 290, 84, 'Twilight Zone', '200 – 1,000 m') : U.zoneChip(330, 22, 290, 84, 'Sunlight Zone', '0 – 200 m')));
-    const tT = T.M.s + .6; if (t > tT) addUI('next', [862, 380, 386, 180], slide(tT, t, [0, 140], U.panel(870, 410, 370, 140, 'Up Next', 150) + U.label(894, 470, 'The Twilight Zone', 31) + U.label(894, 506, '200 – 1,000 m down', 23, '#BFEFFF') + `<path d="M1170,470 l24,18 l-24,18" stroke="${GOLD}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`));
+    const tT = T.M.s + .6; if (!process.env.MERGED && t > tT) addUI('next', [862, 380, 386, 180], slide(tT, t, [0, 140], U.panel(870, 410, 370, 140, 'Up Next', 150) + U.label(894, 470, 'The Twilight Zone', 31) + U.label(894, 506, '200 – 1,000 m down', 23, '#BFEFFF') + `<path d="M1170,470 l24,18 l-24,18" stroke="${GOLD}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`));
   }
   if (flash > 0) ui += `<rect width="${W}" height="${H}" fill="#fff" opacity="${f1(flash * 100) / 100}"/>`;
   return { st, ui, boxes, pres };

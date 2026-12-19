@@ -143,7 +143,7 @@ function frame(t) {
     addUI('gauge', [840, 120, 400, 370], slide(T.K.s + .2, t, [400, 0], g)); face = faceAt(t, 'neutral');
   }
   if (sc === 'end') {
-    const tT = T.L.s + .6; if (t > tT) addUI('next', [862, 370, 386, 200], slide(tT, t, [0, 140], U.panel(870, 390, 370, 170, 'Up Next', 150) + U.label(894, 450, 'The Abyss', 31) + U.label(894, 486, '4,000 \u2013 6,000 m down', 23, '#BFEFFF') + U.label(894, 518, '+ the deepest shipwreck', 23, '#BFEFFF') + `<path d="M1170,450 l24,18 l-24,18" stroke="${GOLD}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`));
+    const tT = T.L.s + .6; if (!process.env.MERGED && t > tT) addUI('next', [862, 370, 386, 200], slide(tT, t, [0, 140], U.panel(870, 390, 370, 170, 'Up Next', 150) + U.label(894, 450, 'The Abyss', 31) + U.label(894, 486, '4,000 \u2013 6,000 m down', 23, '#BFEFFF') + U.label(894, 518, '+ the deepest shipwreck', 23, '#BFEFFF') + `<path d="M1170,450 l24,18 l-24,18" stroke="${GOLD}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`));
     face = faceAt(t, 'laugh');
   }
   // sub (drawn over the world, under the presenter)
