@@ -9,7 +9,7 @@ import sys, os, json
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-OPAQUE_DEFAULT = {'reef_far','twilight_far','midnight_far','midnight_deep','vent_field_far','deep_floor_ridge','beach_surface','prev_whale','prev_titanic','prev_angler',
+OPAQUE_DEFAULT = {'reef_far','twilight_far','midnight_far','midnight_deep','vent_field_far','deep_floor_ridge', 'abyss_deep', 'trench_edge','beach_surface','prev_whale','prev_titanic','prev_angler',
                   'prev_trench','everest_trench','zone_sunlight_deep','zone_twilight'}
 
 def key_green(im):

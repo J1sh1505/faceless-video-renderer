@@ -265,3 +265,9 @@ Josh approved the Part 1 result. These are now the permanent method for future p
 
 ### Part 4 build note (from Josh)
 - Whenever the submarine is on screen in Part 4, make it look like it is driving downwards: nose pitched down about 12 to 18 degrees with a slight bob, propeller bubbles trailing up and back, the headlight beam angled down, and the background layers, marine snow and sea floor scrolling upwards (parallax) as the depth counter rises. Ease the pitch level when it stops at a stop-and-look beat (whale fall, wreck).
+
+### Part 4 notes (The Abyss, 4,000 m to the deepest wreck)
+- Sub pitches nose-down in proportion to descent speed (up to about 15 degrees), bubbles trail up, headlight beam follows the pitch, marine snow drifts upward and the sea floor rises into view. Pitch levels out at stop beats.
+- Zone chip: Abyssal Zone 4,000 to 6,000 m, switching to Hadal Zone 6,000 to 11,000 m at the wreck. Edges vary by source (WHOI lists abyssal 3,000 to 6,500 m); the video follows the common 4,000 to 6,000 m split.
+- Verified: deepest shipwreck explored is USS Samuel B. Roberts (DE-413), WWII US Navy destroyer escort, explored June 2022 by the crewed DSV Limiting Factor (Guinness: 6,865 m; other reports about 6,895 m, so the video says nearly 7,000 m and labels it "about 6,900 m"); the wreck is not named on screen and the wreck plate has no name. Whale falls can feed communities for decades and Osedax are mouthless, stomachless bone-eating worms (MBARI). Pressure at 6,000 m computed as about 595 atm. Not independently sourced: "close to freezing" at 4,000 m (the hadal source says just above freezing).
+- Part 4 zip arrived truncated (10 of 16 plates). Wreck and trench plates were stand-ins in the first preview.
