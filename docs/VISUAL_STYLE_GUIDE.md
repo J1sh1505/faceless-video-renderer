@@ -248,3 +248,9 @@ Josh approved the Part 1 result. These are now the permanent method for future p
 - **Prompt style:** every image prompt repeats the full style block, names the size, asks for no text and no people, and uses a flat #00FF00 background for cutouts (no green in the artwork or glows).
 - Approved Part 1 plates are locked: `/mnt/project-files/plates/ocean-part1/`. Part 2 brief: `/mnt/project-files/reports/ocean-part2-chatgpt-brief-and-images.md`.
 - Voice: the Kokoro `am_michael` read is judged too robotic; improving it is an open task.
+
+### Part 2 (Twilight Zone) notes, 19 Dec 2026
+- Built with `tools/styleboard/part2_plates.js` (same plate method as Part 1). Plates are in `/mnt/project-files/plates/ocean-part2/` (20 plates, all approved-style); the renderer slices the sprite sheets (`lanternfish_school`, `jellyfish_school`, `glow_particles`) into single sprites.
+- Depth counter continues from where Part 1 stops (380 m) to 1,000 m; scale maximum is 1,000 m. Zone chip changes to Midnight Zone at 1,000 m.
+- Sourced facts: giant squid up to about 13 m including tentacles and eyes about 27 cm; elephant seals regularly dive past 1,500 m (northern record 1,735 m, southern 2,388 m); vampire squid at 600-900 m in the oxygen minimum zone; pressure at 1,000 m about 101 atm.
+- Gags: UFO cameo is labelled "(Not real. Probably.)". The rubber duck, sock and Greenland-shark-only plates are spare (duck and sock unused).

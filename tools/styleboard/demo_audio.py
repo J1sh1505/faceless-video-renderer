@@ -8,7 +8,7 @@ cues = json.load(open(d / 'cues.json'))
 w = wave.open(str(d / 'voice.wav')); n = w.getnframes(); voice = np.frombuffer(w.readframes(n), '<i2').astype(np.float32) / 32768
 if w.getnchannels() == 2: voice = voice[::2]
 dur = len(voice) / sr; t = np.arange(len(voice)) / sr; rng = np.random.default_rng(3)
-land = [c['t'] for c in cues if c['type'] == 'splash'][0]
+land = ([c['t'] for c in cues if c['type'] == 'splash'] or [0.0])[0]
 under = np.clip((t - land) / 1.0, 0, 1)
 # music: bright marimba plucks on the surface, soft pad that gets lower and darker with depth
 scale = [392, 440, 523.3, 587.3, 659.3, 784]; pluck = np.zeros_like(t)
