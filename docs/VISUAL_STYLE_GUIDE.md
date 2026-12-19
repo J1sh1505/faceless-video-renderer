@@ -254,3 +254,11 @@ Josh approved the Part 1 result. These are now the permanent method for future p
 - Depth counter continues from where Part 1 stops (380 m) to 1,000 m; scale maximum is 1,000 m. Zone chip changes to Midnight Zone at 1,000 m.
 - Sourced facts: giant squid up to about 13 m including tentacles and eyes about 27 cm; elephant seals regularly dive past 1,500 m (northern record 1,735 m, southern 2,388 m); vampire squid at 600-900 m in the oxygen minimum zone; pressure at 1,000 m about 101 atm.
 - Gags: UFO cameo is labelled "(Not real. Probably.)". The rubber duck, sock and Greenland-shark-only plates are spare (duck and sock unused).
+
+### Part 3 notes (Midnight Zone, 1,000 to 4,000 m)
+- Same UI kit, counter, voice and music as Parts 1 and 2. Zone chip is Midnight Zone; depth scale max 4,000 m with pins for the whale record and the wreck.
+- The presenter switches to the yellow mini-sub (opaque dome, presenter drawn inside a clipped circle). Sub headlight beam is the `sub_lights` plate at low opacity, drawn under and over the creatures.
+- Full-background plates (`midnight_deep`, `vent_field_far`, `deep_floor_ridge`) are cross-faded per scene. Foreground corner plates are dimmed (brightness 0.62) so they do not out-shine the deep scenes.
+- Sprite sheets `marine_snow` and `vent_shrimp` are sliced by alpha projection (`ms_r*_c*`, `vs_r*_c*`); the last shrimp row merges and is not used.
+- Verified facts used: Cuvier's beaked whale record dive 2,992 m (Schorr et al., PLOS ONE 2014) and 222 min dive (Quick et al., J. Exp. Biol. 2020); vent water over 300 C (NOAA reports up to about 340 C); Titanic wreck about 3,800 m; average ocean depth about 3,700 m. Colossal squid length (about 10 m) is an estimate and is labelled as one. Pressure at 4,000 m is computed as about 1 + depth/10.1 = about 397 atm.
+- Not independently sourced, so not claimed on screen: temperature at 1,000 m.
