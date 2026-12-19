@@ -115,6 +115,19 @@ so they were not used to decide anything.
   contact sheet for approval before it goes into a video.
 - **Install (needs the key):** `claude mcp add nanobanana -e GEMINI_API_KEY=<key> -- uvx nanobanana-mcp-server@latest`
 
+## Added 19 Dec 2026 for the animation upgrade
+
+| Skill | Source | Commit | Licence |
+|---|---|---|---|
+| skill-creator | anthropics/skills, `skills/skill-creator` | `c82f95bc9d46711013adb11f692bcd915f559ce0` | Apache-2.0 (`LICENSE.txt` in the folder) |
+| remotion-best-practices (+ sub-skills) | remotion-dev/skills | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` (already installed, re-verified identical) | Remotion licence, free up to 3 people |
+
+Vetting: skill-creator's scripts shell out only to `claude -p` (`run_eval.py`, `improve_description.py`) for its eval loop and
+read no secrets; no other network calls. The Remotion repo has no executable code beyond its own sync scripts; example files
+mention map API keys as placeholders (`YOUR_API_KEY`); `remotion-license` describes an optional paid checkout we do not use.
+The six project skills (cartoon-art-direction, 2d-character-animation, educational-storytelling, camera-choreography,
+video-production, visual-quality-control) are our own, validated with skill-creator's `quick_validate.py`.
+
 ## Looked at and not added
 
 | Repo | Why not |

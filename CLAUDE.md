@@ -30,3 +30,16 @@ Applies to every visual asset for the educational channel (ocean depth, space, e
   inconsistencies, fix them, then ask Josh for approval before producing more scenes. Approved assets are locked.
 - When modifying an approved asset, run the visual regression comparison against the approved version and fix drift before continuing.
 - Facts in educational scripts need sources (NOAA, NASA, USGS, journals); drop claims that cannot be verified.
+
+## Project skills for the educational channel (`.claude/skills/`)
+
+Invoke these during production; they hold the permanent rules:
+- `cartoon-art-direction`: before creating or ordering any visual asset or image-generation prompt.
+- `2d-character-animation`: for any stick-man or creature motion.
+- `educational-storytelling`: for every script, caption and fact card (hook in 3 s, change every 2-4 s, sourced facts).
+- `camera-choreography`: when planning shots and camera tracks.
+- `video-production`: for building, rendering and exporting (tool choice in `docs/PIPELINE_EVALUATION.md`).
+- `visual-quality-control`: after every render and before showing a preview.
+- Also use `remotion-best-practices` for Remotion code and `skill-creator` when changing these skills.
+- Use illustrated plates and separable creature parts rather than code-drawn basic shapes. Every generated image goes to Josh
+  in a contact sheet for approval before it enters a video.
