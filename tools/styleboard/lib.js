@@ -31,6 +31,7 @@ function face(H, kind) {
     case 'laugh': return arcEye(-ex) + arcEye(ex) + `<path d="M${f(-0.17 * H)},${f(0.14 * H)} Q0,${f(0.14 * H)} ${f(0.17 * H)},${f(0.14 * H)} Q0,${f(0.4 * H)} ${f(-0.17 * H)},${f(0.14 * H)}Z" fill="${INK}" stroke="${INK}" stroke-width="${f(w * 0.6)}" stroke-linejoin="round"/>`;
     case 'panic': return eye(-ex, 0.25 * H) + eye(ex, 0.25 * H) + `<ellipse cx="0" cy="${f(0.27 * H)}" rx="${f(0.1 * H)}" ry="${f(0.09 * H)}" fill="${INK}"/>`;
     case 'worried': return eye(-ex, h) + eye(ex, h) + stroke(`M${f(-0.13 * H)},${f(0.27 * H)} Q0,${f(0.17 * H)} ${f(0.13 * H)},${f(0.27 * H)}`);
+    case 'hold': return arcEye(-ex) + arcEye(ex) + `<circle cx="0" cy="${f(0.24 * H)}" r="${f(0.075 * H)}" fill="none" stroke="${INK}" stroke-width="${f(w)}"/>`;
     case 'proud': return eye(-ex, h) + eye(ex, h) + stroke(`M${f(-0.2 * H)},${f(0.17 * H)} Q0,${f(0.36 * H)} ${f(0.2 * H)},${f(0.17 * H)}`);
     default: return eye(-ex, h) + eye(ex, h) + stroke(`M${f(-0.15 * H)},${f(y)} Q0,${f(0.31 * H)} ${f(0.15 * H)},${f(y)}`);
   }
