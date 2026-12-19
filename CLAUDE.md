@@ -13,3 +13,19 @@
 - `out/`, `models/`, `video/public/build/` are generated and git-ignored.
 - Stories, scripts and outlines are private: never commit them. They live in `stories/` (git-ignored) and are
   passed to the renderer by path. `series/example` is the only series data in the repo.
+
+## Educational cartoon channel (stick-man presenter): visual rules
+
+Applies to every visual asset for the educational channel (ocean depth, space, earth core, timelines...).
+
+- Before creating or changing any visual asset, read `docs/VISUAL_STYLE_GUIDE.md`. It is the permanent spec.
+- The two images in `docs/visual-references/` are the primary visual authority. Look at them again whenever designing a new element;
+  if the guide and the images disagree, the images win.
+- Reuse approved character, environment and UI assets. Keep proportions, colours and outlines identical to the guide.
+- Do not introduce unrelated styles. Never replace the illustrated cartoon aesthetic with photorealism, stock footage or generic 3D.
+- Never redesign the stick-man without Josh's explicit permission. Accessories are overlays; the master character is read-only.
+- Educational UI (depth scale, gauges, labels, icons) must be drawn in the same illustrated style, never a corporate dashboard.
+- Follow `docs/VISUAL_APPROVAL_WORKFLOW.md`: build a small prototype, render previews, compare with the references, list
+  inconsistencies, fix them, then ask Josh for approval before producing more scenes. Approved assets are locked.
+- When modifying an approved asset, run the visual regression comparison against the approved version and fix drift before continuing.
+- Facts in educational scripts need sources (NOAA, NASA, USGS, journals); drop claims that cannot be verified.
