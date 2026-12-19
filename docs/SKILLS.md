@@ -97,6 +97,24 @@ so they were not used to decide anything.
   the same model we use. ElevenLabs' free tier has no commercial licence; the Starter plan ($6/month) is
   the cheapest legal upgrade if you ever want a premium voice for one flagship channel.
 
+## Image generation (Gemini "Nano Banana"), vetted, not yet in use
+
+| Repo | Commit | Licence |
+|---|---|---|
+| zhongweili/nanobanana-mcp-server (v0.7.0) | `a7810f903658d9204b2ca87f33145d98c4308440` | MIT |
+
+- **Network:** only Google's Gemini API through the `google-genai` SDK. There are no hard-coded hosts. Optional
+  `GEMINI_BASE_URL`, and opt-in https image sources (off by default, SSRF-pinned).
+- **Shell / code execution:** none in the server. `subprocess` appears only in `scripts/upload.py` (PyPI publishing),
+  which we never run. No `eval`, `exec`, `base64` payloads or `pickle`.
+- **Secrets:** reads `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) from the environment only. The key is never committed.
+- **Spend guard:** asks for confirmation above $0.50 per call, local daily cap $10, 10 generation calls per minute.
+- **Tools:** `generate_image`, `edit_image`, `upscale_image`, `layer_image` (splits an image into a background plus
+  transparent layers), `list_images`, `list_models`.
+- **Rules for use:** paid, so only with Josh's OK and his key. Quote the cost first. Show every generated image in a
+  contact sheet for approval before it goes into a video.
+- **Install (needs the key):** `claude mcp add nanobanana -e GEMINI_API_KEY=<key> -- uvx nanobanana-mcp-server@latest`
+
 ## Looked at and not added
 
 | Repo | Why not |
