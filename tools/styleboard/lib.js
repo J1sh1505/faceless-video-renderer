@@ -26,6 +26,7 @@ function face(H, kind) {
   const h = 0.17 * H, y = 0.2 * H;
   switch (kind) {
     case 'talk': return eye(-ex, h) + eye(ex, h) + `<ellipse cx="0" cy="${f(y + 0.03 * H)}" rx="${f(0.09 * H)}" ry="${f(0.065 * H)}" fill="${INK}"/>`;
+    case 'blink': return stroke(`M${f(-ex - 0.05 * H)},${f(ey)} h${f(0.1 * H)}`) + stroke(`M${f(ex - 0.05 * H)},${f(ey)} h${f(0.1 * H)}`) + stroke(`M${f(-0.15 * H)},${f(y)} Q0,${f(0.31 * H)} ${f(0.15 * H)},${f(y)}`);
     case 'surprised': return eye(-ex, 0.23 * H) + eye(ex, 0.23 * H) + `<ellipse cx="0" cy="${f(0.26 * H)}" rx="${f(0.045 * H)}" ry="${f(0.055 * H)}" fill="${INK}"/>`;
     case 'confused': return eye(-ex, h) + eye(ex, 0.11 * H, ey + 0.02 * H) + stroke(`M${f(-0.15 * H)},${f(y + 0.03 * H)} q${f(0.05 * H)},${f(-0.05 * H)} ${f(0.1 * H)},0 t${f(0.1 * H)},0 t${f(0.1 * H)},0`);
     case 'laugh': return arcEye(-ex) + arcEye(ex) + `<path d="M${f(-0.17 * H)},${f(0.14 * H)} Q0,${f(0.14 * H)} ${f(0.17 * H)},${f(0.14 * H)} Q0,${f(0.4 * H)} ${f(-0.17 * H)},${f(0.14 * H)}Z" fill="${INK}" stroke="${INK}" stroke-width="${f(w * 0.6)}" stroke-linejoin="round"/>`;
@@ -53,7 +54,7 @@ function accessoryUnder(H, acc) {
 }
 
 // opts: x,y = neck position; H; pose; face; acc; glow
-function stickman({ x = 0, y = 0, H = 128, pose = 'stand', face: fk = 'neutral', acc = null, glow = false, flip = false, id = 'm' }) {
+function stickman({ x = 0, y = 0, H = 128, pose = 'stand', face: fk = 'neutral', acc = null, glow = false, flip = false, id = 'm', fins = false }) {
   const p = typeof pose === 'object' ? { ...POSES.stand, ...pose } : (POSES[pose] || POSES.stand), w = f(0.06 * H);
   const N = [0, 0], torso = 0.75 * H, hip0 = [Math.sin((p.lean || 0) * Math.PI / 180) * torso, torso * (1 - (p.crouch || 0))];
   const sh = [0, 0.1 * H], seg = 0.5 * H, leg = 0.4 * H;
@@ -62,7 +63,8 @@ function stickman({ x = 0, y = 0, H = 128, pose = 'stand', face: fk = 'neutral',
   const parts = [arm(p.la), arm(p.ra), lg(p.ll), lg(p.rl), [N, hip0]];
   const line = (pts) => `<polyline points="${pts.map(pt).join(' ')}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const C = [0, -0.5 * H];
-  const body = parts.map(line).join('');
+  const finSvg = fins ? [p.ll, p.rl].map((a) => { const e = polar(hip0, leg, a[0]), t2 = polar(e, leg, a[1]); return `<g transform="translate(${pt(t2)}) rotate(${f(-a[1])})"><path d="M0,0 C${f(-0.14 * H)},${f(0.12 * H)} ${f(-0.2 * H)},${f(0.34 * H)} ${f(-0.07 * H)},${f(0.42 * H)} L${f(0.07 * H)},${f(0.42 * H)} C${f(0.2 * H)},${f(0.34 * H)} ${f(0.14 * H)},${f(0.12 * H)} 0,0Z" fill="#7ED957" stroke="#2D7A2D" stroke-width="${f(0.02 * H)}"/><path d="M0,${f(0.05 * H)} V${f(0.38 * H)}" stroke="#B8EC8A" stroke-width="${f(0.03 * H)}" stroke-linecap="round"/></g>`; }).join('') : '';
+  const body = parts.map(line).join('') + finSvg;
   const hr = p.body ? -p.body * 0.85 : 0;
   const head = `<g transform="rotate(${hr} 0 0) translate(${pt(C)})"><circle r="${f(0.5 * H)}" fill="${acc === 'helmet' ? '#44546A' : SKIN}" stroke="${INK}" stroke-width="${w}"/>${accessoryUnder(H, acc)}${face(H, fk)}</g>`;
   const halo = glow ? `<radialGradient id="g${id}"><stop offset="0" stop-color="#EAFBFF" stop-opacity=".34"/><stop offset=".6" stop-color="#CFF3FF" stop-opacity=".13"/><stop offset="1" stop-color="#CFF3FF" stop-opacity="0"/></radialGradient><ellipse cx="0" cy="${f(0.3 * H)}" rx="${f(1.5 * H)}" ry="${f(1.7 * H)}" fill="url(#g${id})"/>` : '';

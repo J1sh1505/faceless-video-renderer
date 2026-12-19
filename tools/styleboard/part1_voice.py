@@ -7,10 +7,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'pipeline'))
 from fvp.audio import Voice  # noqa: E402
 script = json.load(open(sys.argv[1])); out = Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
-SR = 24000; GAP = 0.28; FPS = 30
+SR = 24000; GAP = script.get('gap', 0.28); FPS = 30
 v = Voice()
 chunks, timeline, marks = [], [], {}
-t = 0.6; chunks.append(np.zeros(int(t * SR), np.float32))
+t = script.get('lead', 0.6); chunks.append(np.zeros(int(t * SR), np.float32))
 for it in script['items']:
     if 'mark' in it: marks[it['mark']] = t; continue
     if 'pause' in it:
@@ -25,7 +25,7 @@ for it in script['items']:
     timeline.append({'id': it['id'], 'scene': it['scene'], 'text': it['text'], 'start': round(t, 3), 'end': round(t + d, 3)})
     chunks.append(a); t += d
     chunks.append(np.zeros(int(GAP * SR), np.float32)); t += GAP
-chunks.append(np.zeros(int(1.5 * SR), np.float32)); t += 1.5
+tail = script.get('tail', 1.5); chunks.append(np.zeros(int(tail * SR), np.float32)); t += tail
 voice = np.concatenate(chunks)
 sf.write(out / 'voice24k.wav', voice, SR)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(out / 'voice24k.wav'), '-ar', '44100', str(out / 'voice.wav')], check=True)
