@@ -1,7 +1,7 @@
 // Ocean Depth revision demo (about 23 s): camera system, run/jump/swim animation, parallax layers, rich creatures, animated UI.
 // Usage: node demo.js <timeline.json> <outDir> [frameList|all]   -> frames/*.jpg, cues.json, overlap-report.json
 const fs = require('fs'), path = require('path');
-const L = require('./lib.js'), M = require('./lib2.js'), R = require('./lib3.js');
+const L = require('./lib.js'), M = require('./lib2.js'), R = require('./lib3.js'), U = require('./lib4.js');
 const [tlPath, outArg, listArg = 'all'] = process.argv.slice(2);
 const out = path.resolve(outArg); fs.mkdirSync(path.join(out, 'frames'), { recursive: true });
 const TL = JSON.parse(fs.readFileSync(tlPath, 'utf8')); const FPS = TL.fps, W = 1280, H = 720, TOTAL = TL.total;
@@ -95,34 +95,26 @@ function ui(t, cam, P) {
   let o = ''; const boxes = [];
   const add = (id, r, on = 1) => { if (on) boxes.push({ id, r }); };
   const d = depthOf(P.y), under = t > LAND + 0.1;
-  // depth counter pill (top right), animated number
-  const cOn = under; const cShown = Math.round(d);
-  if (cOn) { o += slide(LAND + .1, t, [0, -120], pill(900, 22, 340, 82, `${cShown} m`, 58)); add('counter', [900, 22, 340, 82]); }
-  // depth scale (left): linear 0..200 m, marker follows the presenter
-  if (cOn) { o += slide(LAND + .2, t, [-260, 0], M.depthScale2(20, 118, 500, { mode: 'zoom', max: 200, ticks: [0, 50, 100, 150, 200], d, pins: t > T.L5.s + 1 ? [{ d: 40, label: 'You', color: '#FFD34A' }] : [] })); add('scale', [20, 74, 220, 544]); }
-  // zone chip
+  if (under) { o += slide(LAND + .1, t, [0, -120], U.counter(900, 22, 340, 84, `${Math.round(d)} m`)); add('counter', [900, 22, 340, 84]); }
+  if (under) { o += slide(LAND + .2, t, [-300, 0], U.scale(18, 128, 480, 200, d, [0, 50, 100, 150, 200])); add('scale', [14, 54, 250, 580]); }
   const zOn = under && t < T.L3b.e + .4;
-  if (zOn) { o += slide(LAND + .5, t, [0, -120], L.panel(300, 24, 250, 82, 'Zone', { tabw: 90 }) + L.small(318, 70, 'Sunlight Zone', 26) + L.small(318, 96, '0 – 200 m', 21), T.L3b.e); if (t < T.L3b.e + .75) add('zone', [300, 6, 250, 100]); }
-  // size comparison card with counting number + staged reveal
+  if (zOn) { o += slide(LAND + .5, t, [0, -120], U.zoneChip(330, 22, 290, 84, 'Sunlight Zone', '0 – 200 m'), T.L3b.e); if (t < T.L3b.e + .75) add('zone', [330, 22, 290, 84]); }
   const cardT = T.L5.s + 1.5, cardOut = END0 - .1;
   if (t > cardT && t < cardOut + .4) {
     const n = Math.round(30 * eout(clamp((t - cardT - .3) / .9)));
-    let c = L.panel(900, 128, 340, 196, 'Size Comparison', { tabw: 250 }) + `<text x="920" y="214" class="nu" font-size="26" fill="#fff">Blue whale</text>` + L.bigNum(920, 268, `≈ ${n} m`, 60);
-    if (t > BRACE) { const k = back(clamp((t - BRACE) / .5)); c += `<g transform="translate(920,${f1(304 - (1 - k) * 10)})" opacity="${f1(k * 100) / 100}"><text x="0" y="14" class="nu" font-size="26" fill="#fff">=</text><text x="30" y="16" class="fr" font-size="40" fill="${GOLD}" stroke="${NAVY}" stroke-width="4" paint-order="stroke">2.5</text><text x="100" y="14" class="nu" font-size="26" fill="#fff">school buses</text></g>`; }
-    o += slide(cardT, t, [420, 0], c, cardOut); add('card', [892, 106, 356, 226]);
+    o += slide(cardT, t, [420, 0], U.sizeCard(880, 140, 360, 220, n, clamp((t - BRACE) / .5)), cardOut); add('card', [872, 112, 376, 258]);
   }
-  // teaser chip at the end
   const tT = END0 + .9;
-  if (t > tT) { o += slide(tT, t, [0, 140], L.panel(870, 398, 370, 150, 'Up Next', { tabw: 140 }) + L.small(890, 452, 'The Twilight Zone', 30) + L.small(890, 486, '200 – 1,000 m down', 24) + `<path d="M1168,468 l22,16 l-22,16" stroke="${GOLD}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`); add('next', [862, 376, 386, 180]); }
+  if (t > tT) { o += slide(tT, t, [0, 140], U.panel(870, 410, 370, 140, 'Up Next', 150) + U.label(894, 470, 'The Twilight Zone', 31) + U.label(894, 506, '200 – 1,000 m down', 23, '#BFEFFF') + `<path d="M1170,470 l24,18 l-24,18" stroke="${GOLD}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`); add('next', [862, 380, 386, 180]); }
   // caption: current line, 2 lines max, key words highlighted
   const cur = TL.lines.find((l) => !l.pause && t >= l.start - .02 && t <= l.end + .25);
   if (cur) {
     const words = cur.text.split(' '); const lines = []; let line = '';
     const nl = Math.ceil(cur.text.length / 40), tgt = Math.ceil(cur.text.length / nl); words.forEach((w) => { if ((line + ' ' + w).trim().length > tgt && lines.length < nl - 1) { lines.push(line); line = w; } else line = (line + ' ' + w).trim(); }); if (line) lines.push(line);
     const hi = /^(thirty|metres\.?|school|buses|blue|whale\.?|two|half|twilight|zone\.?|deep|ocean|tiny!?)$/i; const h = 16 + lines.length * 40;
-    o += `<rect x="${W / 2 - 400}" y="${H - 20 - h}" width="800" height="${h}" rx="20" fill="#0B1030" fill-opacity=".66"/>`;
+    o += `<rect x="${W / 2 - 370}" y="${H - 20 - h}" width="740" height="${h}" rx="20" fill="#0B1030" fill-opacity=".66"/>`;
     lines.forEach((ln, i) => { o += `<text x="${W / 2}" y="${H - 20 - h + 40 + i * 40}" text-anchor="middle" class="nu" font-size="32" fill="#fff">${ln.split(' ').map((w) => (hi.test(w) ? `<tspan fill="${GOLD}">${w.replace(/&/g, '&amp;')}</tspan>` : w.replace(/&/g, '&amp;'))).join(' ')}</text>`; });
-    add('caption', [W / 2 - 400, H - 20 - h, 800, h]);
+    add('caption', [W / 2 - 370, H - 20 - h, 740, h]);
   }
   return { svg: o, boxes };
 }
@@ -192,7 +184,7 @@ function frame(t) {
   // splash/jump cues
   const [sx, sy] = toScreen(cam, P.x, P.y + PH * .6); const half = PH * 1.6 * cam.z;
   const pr = [sx - half, sy - half * 1.1, half * 2, half * 2.2];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${R.DEFS}${world(t, cam, P)}${u.svg}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${R.DEFS}<defs>${U.GRADS}</defs>${world(t, cam, P)}${u.svg}</svg>`;
   return { svg, boxes: u.boxes, pr };
 }
 // cues for audio
