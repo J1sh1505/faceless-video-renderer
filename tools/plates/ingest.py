@@ -9,8 +9,8 @@ import sys, os, json
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-OPAQUE_DEFAULT = {'reef_far','reef_mid','beach_surface','prev_whale','prev_titanic','prev_angler',
-                  'prev_trench','everest_trench','everest_mountain','zone_sunlight_deep','zone_twilight'}
+OPAQUE_DEFAULT = {'reef_far','beach_surface','prev_whale','prev_titanic','prev_angler',
+                  'prev_trench','everest_trench','zone_sunlight_deep','zone_twilight'}
 
 def key_green(im):
     a = np.asarray(im.convert('RGBA')).astype(np.float32)
