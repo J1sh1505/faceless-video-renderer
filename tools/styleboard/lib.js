@@ -53,7 +53,7 @@ function accessoryUnder(H, acc) {
 
 // opts: x,y = neck position; H; pose; face; acc; glow
 function stickman({ x = 0, y = 0, H = 128, pose = 'stand', face: fk = 'neutral', acc = null, glow = false, flip = false, id = 'm' }) {
-  const p = POSES[pose] || POSES.stand, w = f(0.06 * H);
+  const p = typeof pose === 'object' ? { ...POSES.stand, ...pose } : (POSES[pose] || POSES.stand), w = f(0.06 * H);
   const N = [0, 0], torso = 0.75 * H, hip0 = [Math.sin((p.lean || 0) * Math.PI / 180) * torso, torso * (1 - (p.crouch || 0))];
   const sh = [0, 0.1 * H], seg = 0.5 * H, leg = 0.4 * H;
   const arm = (a) => { const e = polar(sh, seg, a[0]); return [sh, e, polar(e, seg, a[1])]; };
@@ -193,7 +193,7 @@ function gauge(x, y, label, reading, pct = 0.7) {
   const cx = x + 60, cy = y + 80, ang = -130 + pct * 260, n = polar([0, 0], 38, 180 - ang + 0), tip = [cx + 38 * Math.sin(ang * Math.PI / 180), cy - 38 * Math.cos(ang * Math.PI / 180)];
   const arc = (a0, a1, c) => { const p0 = [cx + 46 * Math.sin(a0 * Math.PI / 180), cy - 46 * Math.cos(a0 * Math.PI / 180)], p1 = [cx + 46 * Math.sin(a1 * Math.PI / 180), cy - 46 * Math.cos(a1 * Math.PI / 180)]; return `<path d="M${pt(p0)} A46,46 0 0 1 ${pt(p1)}" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="butt"/>`; };
   return panel(x, y, 120, 164, label, { tabw: 108, tint: ['#0F6FE0', '#0A4FC0'] }) + `<circle cx="${cx}" cy="${cy}" r="56" fill="#E9F6FF" stroke="${NAVY}" stroke-width="5"/>` + `<circle cx="${cx}" cy="${cy}" r="50" fill="#fff" opacity=".0"/>` + arc(-130, -40, '#2CCBF0') + arc(-40, 30, '#8BE05A') + arc(30, 80, '#FDD100') + arc(80, 130, '#F2413A') +
-    `<line x1="${cx}" y1="${cy}" x2="${f(tip[0])}" y2="${f(tip[1])}" stroke="${NAVY}" stroke-width="7" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="#F2413A" stroke="${NAVY}" stroke-width="3"/>` + bigNum(cx, y + 164 - 8, reading, 21, 'middle').replace('fill="#FDD100"', 'fill="#fff"').replace(/stroke-width="[^"]*"/, 'stroke-width="2.5"');
+    `<line x1="${cx}" y1="${cy}" x2="${f(tip[0])}" y2="${f(tip[1])}" stroke="${NAVY}" stroke-width="7" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="#F2413A" stroke="${NAVY}" stroke-width="3"/>` + bigNum(cx, y + 164 - 8, reading, reading.length > 6 ? 17 : 21, 'middle').replace('fill="#FDD100"', 'fill="#fff"').replace(/stroke-width="[^"]*"/, 'stroke-width="2.5"');
 }
 function thermo(x, y, reading, warm = 0.25) {
   const top = y + 34, bot = y + 110, fill = bot - (bot - top) * warm;
