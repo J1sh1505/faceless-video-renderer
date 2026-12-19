@@ -66,7 +66,7 @@ const depAt = (t) => kf(t, [[0, 4000], [T.B.s, 4150], [T.C.s, 4600], [T.F.s, 520
 const vAt = (t) => (depAt(t + .15) - depAt(t - .15)) / .3;
 const ROT = (dx, dy, a) => { const r = a * Math.PI / 180; return [dx * Math.cos(r) - dy * Math.sin(r), dx * Math.sin(r) + dy * Math.cos(r)]; };
 function frame(t) {
-  const sc = sceneOf(t); const st = []; let ui = ''; const boxes = []; const pres = [];
+  const sc = sceneOf(t); const st = []; let ui = ''; const boxes = []; const pres = []; const late = [];
   const addUI = (id, r, svg) => { if (svg) { ui += svg; boxes.push([id, r]); } };
   const cap = caption(t); if (cap.box) { ui += cap.svg; boxes.push(cap.box); }
   const camX = t * 22; const d = depAt(t), v = vAt(t); const drive = eio(clamp(v / 55));
@@ -81,6 +81,7 @@ function frame(t) {
   if (mk > .01) { const off = (((camX * .5) % 1500) + 1500) % 1500; for (let i = -1; i < 3; i++) st.push(I('abyss_mid', i * 1500 + 750 - off, 700 + rise * 1.1, 1500, { op: mk * eio(seg(t, 0, 3)) })); }
   // marine snow drifts up as the sub descends
   for (let i = 0; i < 24; i++) { const r = (i * 3) % 4, c = (i * 7) % 3, w = 10 + ((i * 5) % 6) * 4; const x = ((i * 181 + 40 - t * (3 + i % 3 * 2) - camX * .35) % 1400 + 1400) % 1400 - 60, y = (((i * 131 + t * (8 + i % 4 * 3) - (d - 4000) * (.5 + (i % 3) * .25)) % 800) + 800) % 800 - 40; st.push(I(`ms_r${r}_c${c}`, x, y, w, { op: .4 + .35 * Math.abs(Math.sin(t * .8 + i)) })); }
+  if (['floor', 'life', 'fall', 'press'].includes(sc)) for (let i = 0; i < 7; i++) { const x = ((i * 233 + 90 - camX * .8) % 1500 + 1500) % 1500 - 100; st.push(I(`nod_r${1 + i % 3}_c${(i * 2) % 5}`, x, 706 + rise * 1.1 - (i % 3) * 4, 34 + (i % 3) * 12, { px: .5, py: 1, op: mk * .95 })); }
   // sub
   const sx = 500, sy = 355 + 9 * Math.sin(t * 1.2);
   const [ox, oy] = ROT(250.5 * SUBS, 96 * SUBS, pitch); const domeX = sx + ox, domeY = sy + oy, domeR = 215 * SUBS;
@@ -88,7 +89,7 @@ function frame(t) {
   let face = faceAt(t, 'neutral'); const inPose = { la: [-30, -50 + 10 * Math.sin(t * 2)], ra: [30, 50 - 10 * Math.sin(t * 2.3)], ll: [-8, -12], rl: [8, 12], lean: 0 };
   const FLOOR = 700;
   if (sc === 'arrive') { face = faceAt(t, 'surprised'); ui += slide(.2, t, [0, -140], tabPill(W / 2 - 235, 112, 470, 'Part 4: The Abyss'), T.B.s - .1); boxes.push(['title', [W / 2 - 235, 112, 470, 46]]); }
-  if (sc === 'floor') { face = faceAt(t, 'neutral'); ui += slide(T.B.s + .3, t, [0, -140], tabPill(W / 2 - 200, 112, 400, 'Near-freezing, no light'), T.C.s - .1); boxes.push(['tab', [W / 2 - 200, 112, 400, 46]]); }
+  if (sc === 'floor') { st.push(I('abyss_fish_school', lerp(250, 1500, seg(t, T.B.s, T.C.s + 1)), 250 + 10 * Math.sin(t * 1.3), 430, { op: .75 })); face = faceAt(t, 'neutral'); ui += slide(T.B.s + .3, t, [0, -140], tabPill(W / 2 - 200, 112, 400, 'Near-freezing, no light'), T.C.s - .1); boxes.push(['tab', [W / 2 - 200, 112, 400, 46]]); }
   if (sc === 'life') {
     const k1 = seg(t, T.C.s, T.D.s + .3); if (k1 > 0 && k1 < 1) { const fl = 1 + .06 * Math.sin(t * 9); st.push(I('dumbo_octopus', lerp(1500, 960, eio(seg(t, T.C.s, T.C.s + 1.8))) + lerp(0, 600, eio(seg(t, T.D.s - .4, T.D.s + .3))), 330 + 22 * Math.sin(t * 1.7) - 14 * Math.sin(t * 9) * .3, 330 * fl, { rot: 3 * Math.sin(t * 1.5), h: 292 / fl })); }
     const k2 = seg(t, T.D.s - .2, T.E.s + .2); if (k2 > 0 && k2 < 1) st.push(I('tripod_fish', lerp(1500, 960, eio(seg(t, T.D.s - .2, T.D.s + 1.4))) + lerp(0, 520, eio(seg(t, T.E.s - .6, T.E.s + .2))), FLOOR - 20 + 3 * Math.sin(t * 1.5), 480, { px: .5, py: 1, rot: 1.2 * Math.sin(t * 1.3) }));
@@ -100,12 +101,14 @@ function frame(t) {
   if (sc === 'fall') {
     const k = back(seg(t, T.F.s, T.F.s + 1.6)); const wx = lerp(1700, 930, eio(seg(t, T.F.s - .0, T.F.s + 1.8)));
     st.push(I('whale_fall_skeleton', wx, FLOOR + 14, 780, { px: .5, py: 1 }));
+    if (t > T.G.s + .8) late.push(I('hagfish', lerp(1400, 380, eio(seg(t, T.G.s + .8, T.H.s - .2))), 592 + 5 * Math.sin(t * 4), 300, { px: .5, py: 1, rot: 2 * Math.sin(t * 4) }));
     if (t > T.G.s - .2) { const W0 = [[.22, .55, 0, 0], [.4, .42, 1, 1], [.55, .5, 0, 2], [.7, .6, 2, 3], [.82, .68, 1, 4], [.32, .62, 2, 1], [.6, .4, 3, 2]]; W0.forEach(([fx, fy, rr, cc], i) => { const g = back(seg(t, T.G.s + i * .35, T.G.s + .6 + i * .35)); if (g > .01) st.push(I(`bw_r${rr}_c${cc}`, wx - 390 + fx * 780, FLOOR + 14 - 228 * (1 - fy) - 60 * 0 - 120 + 150 * (fy - .4), (rr === 0 ? 70 : rr === 1 ? 52 : rr === 2 ? 40 : 30) * g, { px: .5, py: 1, rot: 6 * Math.sin(t * 2 + i) })); }); }
     ui += slide(T.F.s + .5, t, [0, -140], tabPill(W / 2 - 150, 112, 300, 'Whale fall'), T.H.s - .1); boxes.push(['tab', [W / 2 - 150, 112, 300, 46]]);
     if (t > T.G.s) addUI('panel', [930, 150, 310, 200], slide(T.G.s + .2, t, [380, 0], `${U.panel(940, 170, 290, 170, 'One whale fall')}${U.num(1085, 262, 'Decades', 50, 'middle')}${U.label(1085, 304, 'of food for a community', 21, '#fff', 'middle')}`));
     face = faceAt(t, 'surprised');
   }
   if (sc === 'press') {
+    const ck = back(seg(t, T.H.s + 2.5, T.H.s + 3.5)); if (ck > .01) { late.push(S(glowC(1080, FLOOR - 70, 130, '#FFB347', .35 * Math.min(1, ck)))); late.push(I('treasure_chest', 1090, FLOOR + 8, 200 * ck, { px: .5, py: 1 })); ui += slide(T.H.s + 3.2, t, [0, 80], tabPill(1020, 500, 190, 'Treasure?!'), T.I.s - .1); boxes.push(['tab2', [1020, 500, 190, 46]]); }
     st.push(I('dumbo_octopus', 1000 + 50 * Math.sin(t * .6), 520 - (t - T.H.s) * 10, 190, { rot: 4 * Math.sin(t), op: .9 }));
     const atm = 1 + d / 10.1, ang = -120 + 240 * clamp(atm / 700), gx = 1060, gy = 345, gr = 105; let g = `${U.panel(850, 150, 380, 330, 'Pressure')}<circle cx="${gx}" cy="${gy}" r="${gr}" fill="#EAF8FF" stroke="${NAVY}" stroke-width="6"/>`;
     for (let i = 0; i <= 10; i++) { const a = (-120 + 24 * i) * Math.PI / 180; g += `<line x1="${f1(gx + Math.sin(a) * (gr - 8))}" y1="${f1(gy - Math.cos(a) * (gr - 8))}" x2="${f1(gx + Math.sin(a) * (gr - 24))}" y2="${f1(gy - Math.cos(a) * (gr - 24))}" stroke="${NAVY}" stroke-width="4" stroke-linecap="round"/>`; }
@@ -113,7 +116,7 @@ function frame(t) {
     addUI('gauge', [840, 120, 400, 370], slide(T.H.s + .2, t, [400, 0], g)); face = faceAt(t, 'neutral');
   }
   if (sc === 'wreck') {
-    const sr = back(seg(t, T.I.s + 2.0, T.I.s + 3.4)); st.push(I('deepest_wreck', 930, FLOOR + 10, 820 * sr, { px: .5, py: 1 })); face = faceAt(t, 'surprised');
+    const sr = back(seg(t, T.I.s + 2.0, T.I.s + 3.4)); late.push(I('deepest_wreck', 960, 664, 860 * sr, { px: .5, py: 1, flt: 'brightness(1.4) saturate(1.15)' })); face = faceAt(t, 'surprised');
     ui += slide(T.I.s + 2.2, t, [0, -140], pillBig(W / 2 - 250, 112, 500, 'Deepest shipwreck \u2248 6,900 m', 32), T.J.s - .1); boxes.push(['pill', [W / 2 - 250, 112, 500, 62]]);
     ui += slide(T.I2.s + .3, t, [0, -140], tabPill(W / 2 - 200, 182, 400, 'Explored in 2022'), T.J.s - .1); boxes.push(['tab2', [W / 2 - 200, 182, 400, 46]]);
   }
@@ -131,7 +134,8 @@ function frame(t) {
   const pr = PHs(domeX, domeY + 4, 30, inPose, face, { fins: false });
   st.push(S(`<defs><clipPath id="dome"><circle cx="${f1(domeX)}" cy="${f1(domeY)}" r="${f1(domeR - 3)}"/></clipPath></defs><g transform="rotate(${f1(pitch)} ${f1(domeX)} ${f1(domeY)})"><g clip-path="url(#dome)">${pr}</g></g><path d="M${f1(domeX - domeR * .62)},${f1(domeY - domeR * .5)} q${f1(domeR * .22)},${f1(-domeR * .42)} ${f1(domeR * .68)},${f1(-domeR * .5)}" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round" transform="rotate(${f1(pitch)} ${f1(domeX)} ${f1(domeY)})"/>`));
   pres.push([domeX - domeR, domeY - domeR, domeR * 2, domeR * 2]);
-  const fo = (1 - kTr) * eio(seg(t, 0, 3)); if (fo > .01) { st.push(I('abyss_fore_left', 215, 722 - 190 + rise * 1.3, 430, { op: fo, flt: 'brightness(.85)' })); st.push(I('abyss_fore_right', 1030, 722 - 150 + rise * 1.3, 520, { op: fo, flt: 'brightness(.85)' })); }
+  const fo = (1 - kTr) * eio(seg(t, 0, 3)) * (sc === 'wreck' ? .35 : 1); if (fo > .01) { st.push(I('abyss_fore_left', 215, 722 - 190 + rise * 1.3, 430, { op: fo, flt: 'brightness(.85)' })); st.push(I('abyss_fore_right', 1030, 722 - 150 + rise * 1.3, 520, { op: fo, flt: 'brightness(.85)' })); }
+  st.push(...late);
   const dk = .12 + .15 * seg(d, 4000, 7000); st.push(S(`<rect width="${W}" height="${H}" fill="#03041F" opacity="${f1(dk * 100) / 100}"/>`));
   // persistent UI
   const hadal = t > T.I.s - .2; const pins = []; if (t > T.I.s + 3.5) pins.push({ d: 6900, label: 'Wreck', color: '#FFB36B' });
